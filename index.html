@@ -272,8 +272,8 @@ document.addEventListener("keydown",function(e){if($("modal").hidden)return;if(e
 $("share").addEventListener("click",function(){
   var url=location.origin+location.pathname+"?src=friend";var b=this;
   var ok=function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy a link for a friend who reads too"},1800)};
-  if(navigator.share){navigator.share({title:"Khair Books",text:"Founding reader list for Khair Books",url:url}).catch(function(){})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(ok,ok)}else ok();
+  if(navigator.share){navigator.share({title:"Khair Books",text:"I’m pre-registered for Khair Books, a new home for Kashmir Shaivism audio and notes from Khair Publications. Pre-registered readers get early entry and a free month of Patron. Thought you’d want a place on the list:",url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText("I’m pre-registered for Khair Books, a new home for Kashmir Shaivism audio and notes from Khair Publications. Pre-registered readers get early entry and a free month of Patron. Thought you’d want a place on the list: "+url).then(ok,ok)}else ok();
 });
 
 /* honest social proof: real numbers only */
