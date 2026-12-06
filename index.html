@@ -251,7 +251,7 @@ function done(v,demo){
   email=v;
   try{localStorage.setItem("khair-joined","1")}catch(e){}
   var q;try{q=pickQuote()}catch(e){q=QUOTES[0]}$("qText").textContent="“"+q[0]+"”";$("qSrc").textContent=q[1];
-  $("doneP").textContent="We’ll write to "+v+". If the welcome note lands in Promotions or Spam, drag it to your main inbox so launch day never slips past you.";
+  $("doneP").textContent="You’re on the list. When Khair Books launches, log in with this email and your rewards will be waiting.";
   if(demo){var d=document.createElement("p");d.className="demo";d.textContent="Demo mode: no Google Sheet connected yet, so this email was only stored in this browser.";$("sd").appendChild(d)}
   try{show("sd")}catch(e){}
   try{openModal()}catch(e){$("modal").hidden=false}
