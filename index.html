@@ -253,7 +253,7 @@ $("form").addEventListener("submit",function(ev){
   if(!re.test(v)){$("err").textContent="That email looks incomplete. Check it and try again.";$("email").focus();return}
   if($("website").value||Date.now()-t0<1500){done(v);return}          // bots: pretend success, send nothing
   var b=$("go");b.disabled=true;b.textContent="Saving…";
-  post({action:"join",email:v,source:src,consent:"agreed to receive launch email",page:location.pathname,ua:navigator.userAgent.slice(0,120)})
+  post({action:"join",email:v,source:src,consent:"pre-registered for Khair Books account",page:location.pathname,ua:navigator.userAgent.slice(0,120)})
    .then(function(r){ if(r==="demo")saveLocal(v); done(v,r==="demo") })
    .catch(function(){b.disabled=false;b.textContent="Pre-register now";$("err").textContent="Could not save just now. Check your connection and tap again."});
 });
