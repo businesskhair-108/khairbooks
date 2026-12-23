@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Khair Books</title>
-<meta name="description" content="Companion audio notes, practice PDFs, and essays on Kashmir Shaivism. Read the first two pages of Vijñāna Bhairava Tantra Dhāraṇā 1 free.">
+<meta name="description" content="Audio notes, practice PDFs, and essays on Kashmir Shaivism. Read Dhāraṇā 1 free.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Khair Books">
-<meta property="og:description" content="Companion audio notes, practice PDFs, and essays on Kashmir Shaivism. Pre-registration is open.">
+<meta property="og:description" content="Audio notes, practice PDFs, and essays on Kashmir Shaivism. Pre-registration is open.">
 <meta property="og:image" content="https://khairbooks.com/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,151 +30,188 @@ document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#15130E":
 :root[data-theme="dark"]{color-scheme:dark;--paper:#15130E;--ink:#EEEADF;--muted:#A39C8C;--line:#322E22;--edge:#7A7464;--card:#1D1A13;--tint:#25221A;--gold:#D7A52C;--gold-ink:#E3B64F;--on-gold:#15130E;--maroon:#8A283E;--maroon-soft:#2A141A;--error:#FF9AA8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
- background-image:radial-gradient(900px 520px at 85% -10%,rgba(215,165,44,.13),transparent 60%),radial-gradient(700px 480px at -10% 105%,rgba(90,24,40,.08),transparent 60%)}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;letter-spacing:.008em;text-rendering:optimizeLegibility;
+ background-image:radial-gradient(900px 520px at 85% -10%,rgba(215,165,44,.12),transparent 60%),radial-gradient(700px 480px at -10% 105%,rgba(90,24,40,.08),transparent 60%)}
 [hidden]{display:none!important}
-.serif{font-family:Newsreader,Georgia,serif}
-.wrap{max-width:600px;margin:0 auto;padding:22px 20px 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}
-.brand{font-family:Newsreader,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;font-size:15px;display:flex;align-items:center;gap:10px}
-.bt{display:flex;flex-direction:column;line-height:1.15}.by{font:500 10.5px Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:none;color:var(--muted);margin-top:3px}.by i{font-family:Newsreader,Georgia,serif;font-size:12px;margin-right:1px}
-.brand svg{width:34px;height:34px;flex:none}.brand circle{fill:none;stroke:var(--gold);stroke-width:1}.brand path{fill:var(--gold-ink)}
-.theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+::selection{background:rgba(215,165,44,.32)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 20px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brand{font-family:Newsreader,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;font-size:14.5px;display:flex;align-items:center;gap:10px}
+.bt{display:flex;flex-direction:column;line-height:1.15}.by{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:none;color:var(--muted);margin-top:2px}.by i{font-family:Newsreader,Georgia,serif;font-size:11.5px;margin-right:1px}
+.brand img{width:30px;height:30px;flex:none;object-fit:contain;display:block}
+.theme{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme .moon{display:none}:root[data-theme="light"] .theme .moon{display:block}:root[data-theme="light"] .theme .sun{display:none}
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);display:flex;align-items:center;gap:8px}
-h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(36px,10.5vw,52px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.01em;text-wrap:balance}
+
+.intro{margin-bottom:22px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink);display:flex;align-items:center;gap:10px;margin:0}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold)}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(34px,9.5vw,48px);line-height:1.06;margin:10px 0 10px;letter-spacing:-.018em;word-spacing:.03em;text-wrap:balance}
 h1 em{font-style:italic;color:var(--gold-ink)}
-.lede{color:var(--muted);font-size:16.5px;margin:0 0 24px;max-width:34em}
-.lede b{color:var(--ink);font-weight:600}
-.stage{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 24px 60px -34px rgba(0,0,0,.55)}
-.stage h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.25;margin:0 0 6px}
+.lede{color:var(--muted);font-size:15.5px;margin:0;max-width:30em;line-height:1.5;letter-spacing:.01em}
+
+.stage{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 1px 2px rgba(40,25,5,.04),0 26px 54px -38px rgba(40,20,5,.42);position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stage h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;margin:0 0 6px;letter-spacing:.004em;text-wrap:balance}
 .fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.row{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.btn{min-height:54px;border-radius:999px;border:1px solid transparent;font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .2s;text-decoration:none}
+.row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:999px;border:1px solid transparent;font:600 15px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .2s;text-decoration:none}
 .btn:active{transform:scale(.98)}
-.gold{background:linear-gradient(165deg,#F6DD9A,#D7A52C 55%,#B8860B);color:#1A1A1A;box-shadow:0 14px 30px -14px rgba(215,165,44,.8)}
+.gold{background:linear-gradient(180deg,#EBC766,#CF9F27);color:#1A1A1A;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -14px rgba(150,105,5,.9)}
 .gold:hover{filter:brightness(1.05)}
 .btn-maroon{background:linear-gradient(155deg,#4B1520 0%,#2B0C13 100%);color:#FAF6EE;border-color:rgba(215,165,44,.45);box-shadow:0 14px 28px -14px rgba(0,0,0,.85)}
 .btn-maroon:hover{filter:brightness(1.14)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.vault{padding:1.5px;border-radius:999px;background:rgba(184,134,11,.35);transition:background .3s,box-shadow .3s}
+.vault{margin-top:16px;padding:1.5px;border-radius:999px;background:rgba(184,134,11,.35);transition:background .3s,box-shadow .3s}
 .vault:focus-within,.vault.ok{background:var(--gold);box-shadow:0 0 0 5px rgba(184,134,11,.14)}
-.vin{display:flex;align-items:center;gap:10px;height:58px;padding:0 7px 0 20px;border-radius:999px;background:var(--paper)}
-.vin input{flex:1 1 auto;min-width:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);-webkit-appearance:none;appearance:none;font:italic 500 20px/1 Newsreader,Georgia,serif;letter-spacing:.01em;caret-color:var(--gold);outline:none}
+.vin{display:flex;align-items:center;gap:10px;height:56px;padding:0 6px 0 18px;border-radius:999px;background:var(--paper)}
+.vin input{flex:1 1 auto;min-width:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);-webkit-appearance:none;appearance:none;font:italic 500 19px/1 Newsreader,Georgia,serif;letter-spacing:.01em;caret-color:var(--gold);outline:none}
 .vin input::placeholder{color:var(--muted);font-style:italic;opacity:.8}
 .vin input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 9999s}
-.vin button{flex:none;height:44px;border:0;border-radius:999px;padding:0 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:linear-gradient(165deg,#F6DD9A,#D7A52C 55%,#B8860B);color:#1A1A1A;white-space:nowrap}
+.vin button{flex:none;height:44px;border:0;border-radius:999px;padding:0 16px;font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;background:linear-gradient(180deg,#EBC766,#CF9F27);color:#1A1A1A;white-space:nowrap}
 .vin button[disabled]{opacity:.7;cursor:wait}
-.err{color:var(--error);font-size:13.5px;min-height:20px;margin:10px 6px 0}
-.fine{font-size:12px;color:var(--muted);margin:6px 6px 0;line-height:1.5}
-.perks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.perks li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-.perks svg{width:19px;height:19px;flex:none;margin-top:2px;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.perks b{display:block;font-weight:600;line-height:1.35;margin-bottom:2px}.perks span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.err{color:var(--error);font-size:13px;min-height:16px;margin:8px 6px 0}
+.err:empty{min-height:4px;margin-top:4px}
+.fine{font-size:12px;color:var(--muted);margin:6px 4px 0;line-height:1.45;letter-spacing:.01em}
+
+/* Quiet single-line benefit strip replacing heavy text blocks */
+.quiet-meta{margin:20px 0 0;padding:14px 4px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;list-style:none;font-size:12px;color:var(--muted);letter-spacing:.03em}
+.quiet-meta li{display:flex;align-items:center;gap:7px}
+.quiet-meta li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.8}
+:root.is-member .quiet-meta{display:none}
+
+/* ---------- Secondary Post-Signup Actions ---------- */
+.sd-actions{margin-top:16px;display:flex;gap:10px;align-items:stretch}
+.sd-btn{flex:1 1 0;min-width:0;min-height:42px;padding:0 12px;border-radius:999px;font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:.015em;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease}
+.sd-btn:active{transform:scale(.98)}
+.sd-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sd-btn-invite{border:1px solid rgba(184,134,11,.55);background:rgba(184,134,11,.09);color:var(--gold-ink)}
+.sd-btn-invite:hover{background:rgba(184,134,11,.16);border-color:var(--gold)}
+:root[data-theme="dark"] .sd-btn-invite{border-color:rgba(215,165,44,.52);background:rgba(215,165,44,.1)}
+:root[data-theme="dark"] .sd-btn-invite:hover{background:rgba(215,165,44,.18);border-color:var(--gold)}
+.sd-btn-switch{border:1px solid var(--line);background:transparent;color:var(--muted)}
+.sd-btn-switch:hover{border-color:var(--edge);color:var(--ink);background:var(--tint)}
 
 /* ---------- Physical Mini Practice Guide (Cover + Inner Pages) ---------- */
-.reader-sec{margin-top:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 24px 60px -38px rgba(0,0,0,.5)}
-.reader-head{padding:18px 20px;background:linear-gradient(155deg,#4B1520 0%,#2B0C13 100%);color:#FAF6EE;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(215,165,44,.4)}
+.reader-sec{background:#1A090E;border:1px solid rgba(215,165,44,.3);border-radius:18px;color:#F7F0E2;overflow:hidden;box-shadow:0 34px 64px -38px rgba(30,6,12,.72);outline-offset:3px}
+.reader-sec:focus-visible{outline:2px solid var(--gold)}
+.reader-head{padding:16px 18px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(215,165,44,.16)}
 .reader-meta{min-width:0}
-.reader-eyebrow{margin:0;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E6C267}
-.reader-title{margin:3px 0 0;font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500;line-height:1.2;color:#FAF6EE}
-.reader-sub{margin:3px 0 0;font-size:12px;color:rgba(250,246,238,.78)}
-.reader-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dl-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;font:600 12.5px Inter,sans-serif;text-decoration:none;border:1px solid rgba(215,165,44,.65);background:linear-gradient(165deg,#F6DD9A,#D7A52C 55%,#B8860B);color:#1A1A1A;cursor:pointer;white-space:nowrap}
-.dl-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.reader-eyebrow{margin:0;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E6C267}
+.reader-title{margin:3px 0 0;font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500;line-height:1.2;color:#FAF6EE;letter-spacing:.004em}
+.reader-sub{margin:3px 0 0;font-size:11.5px;color:rgba(247,240,226,.62);letter-spacing:.012em}
+.reader-bar{display:flex;align-items:center;gap:8px;flex:none}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;font:600 12px Inter,sans-serif;letter-spacing:.035em;text-decoration:none;border:1px solid rgba(215,165,44,.6);background:linear-gradient(180deg,#EBC766,#CF9F27);color:#1A1A1A;cursor:pointer;white-space:nowrap}
+.dl-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-.book-viewport{position:relative;padding:24px 24px 14px;background:radial-gradient(620px 320px at 50% 0%,rgba(215,165,44,.08),transparent 70%),var(--tint);overflow:hidden}
-.book-scene{user-select:none;-webkit-user-select:none;cursor:grab;position:relative;width:100%;max-width:410px;margin:0 auto;perspective:1700px;touch-action:pan-y}
-.book-frame{position:relative;width:100%;border-radius:3px 10px 10px 3px;--edge-w:10px;--edge-r:-8px;--edge-op:1}
-/* Tucked paper block peeking out behind the right edge of the cover */
-.book-frame::after{content:"";position:absolute;top:5px;bottom:5px;right:var(--edge-r);width:var(--edge-w);opacity:var(--edge-op);z-index:0;border-radius:0 5px 5px 0;
- background:repeating-linear-gradient(90deg,#F3EDE0 0,#F3EDE0 2px,#DDD3BC 2px,#DDD3BC 3px);
- box-shadow:2px 6px 14px -4px rgba(0,0,0,.38);pointer-events:none;
- transition:width .45s ease,right .45s ease,opacity .35s ease}
+.book-viewport{position:relative;padding:28px 26px 24px;background:radial-gradient(75% 60% at 50% 42%,rgba(226,174,82,.18),transparent 72%),linear-gradient(180deg,#210C12,#150709);overflow:hidden}
+.book-scene{user-select:none;-webkit-user-select:none;cursor:grab;position:relative;width:100%;max-width:380px;margin:0 auto;perspective:1800px;touch-action:pan-y}
+.book-frame{position:relative;width:100%;border-radius:3px 9px 9px 3px;--edge-w:10px;--edge-r:-8px;--edge-op:1}
+
+/* Realistic warm cream paper-leaf block attached under the cover edge */
+.book-frame::after{content:"";position:absolute;top:5px;bottom:5px;right:var(--edge-r);width:var(--edge-w);opacity:var(--edge-op);z-index:0;border-radius:0 4px 4px 0;
+ background:
+  linear-gradient(90deg,rgba(26,12,6,.36) 0%,rgba(26,12,6,.1) 34%,rgba(255,250,240,0) 65%,rgba(26,12,6,.16) 100%),
+  repeating-linear-gradient(90deg,#EFE7D6 0px,#EFE7D6 1px,#D9CEB8 1.5px,#E7DEC9 2.5px);
+ box-shadow:inset 0 2px 3px rgba(26,12,6,.22),inset 0 -2px 3px rgba(26,12,6,.22),3px 8px 16px -4px rgba(0,0,0,.62);
+ pointer-events:none;
+ transition:width .42s cubic-bezier(.22,.61,.36,1),right .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
 :root[data-theme="dark"] .book-frame::after{
- background:repeating-linear-gradient(90deg,#CFC5AD 0,#CFC5AD 2px,#8E836D 2px,#8E836D 3px);
- box-shadow:2px 8px 18px -4px rgba(0,0,0,.78)}
-/* Soft table shadow directly under the closed book */
-.book-frame::before{content:"";position:absolute;left:2%;right:-8px;bottom:-12px;height:20px;border-radius:50%;
- background:radial-gradient(ellipse at center,rgba(0,0,0,.34) 0%,transparent 72%);z-index:0;pointer-events:none}
-:root[data-theme="dark"] .book-frame::before{background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 0%,transparent 74%)}
+ background:
+  linear-gradient(90deg,rgba(10,4,2,.42) 0%,rgba(10,4,2,.14) 34%,rgba(255,250,240,0) 65%,rgba(10,4,2,.2) 100%),
+  repeating-linear-gradient(90deg,#E6DDC8 0px,#E6DDC8 1px,#C9BCA2 1.5px,#DDD2B9 2.5px);
+ box-shadow:inset 0 2px 3px rgba(0,0,0,.28),inset 0 -2px 3px rgba(0,0,0,.28),3px 9px 18px -4px rgba(0,0,0,.78)}
 
-.book-stack{position:relative;z-index:1;width:100%;aspect-ratio:1 / 1.414;transform-style:preserve-3d;border-radius:3px 10px 10px 3px}
-.book-sheet{position:absolute;inset:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;border-radius:3px 10px 10px 3px;overflow:hidden;
- background:#FAF6EE;border:1px solid rgba(40,30,15,.12);
- backface-visibility:hidden}
+/* Soft table shadow directly under the closed book */
+.book-frame::before{content:"";position:absolute;left:1%;right:-12px;bottom:-16px;height:30px;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(0,0,0,.74),transparent 70%);z-index:0;pointer-events:none}
+
+.book-stack{position:relative;z-index:1;width:100%;aspect-ratio:1 / 1.414;transform-style:preserve-3d;border-radius:3px 9px 9px 3px;transform:translateZ(0)}
+.book-sheet{position:absolute;inset:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;border-radius:3px 9px 9px 3px;overflow:hidden;
+ background:#FAF6EE;border:1px solid rgba(40,30,15,.12);backface-visibility:hidden;transform:translateZ(0)}
 /* Cover sheet: full-bleed deep burgundy with subtle hardcover hinge groove */
-.book-sheet.is-cover{background:#2B0C13;border:1px solid rgba(215,165,44,.22);border-radius:3px 10px 10px 3px}
+.book-sheet.is-cover{background:#2B0C13;border:1px solid rgba(232,194,100,.42)}
 .book-sheet.is-cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:18px;z-index:4;pointer-events:none;
  background:linear-gradient(90deg,rgba(0,0,0,.46) 0%,rgba(255,255,255,.07) 30%,rgba(0,0,0,.34) 48%,rgba(255,255,255,.06) 62%,transparent 100%)}
-/* Inner page sheet: soft binding shadow along the left spine */
+/* Inner page sheet: soft binding shadow along the left spine + subtle right edge drop */
 .book-sheet.is-page::before{content:"";position:absolute;top:0;bottom:0;left:0;width:16px;z-index:4;pointer-events:none;
  background:linear-gradient(90deg,rgba(32,20,10,.18) 0%,rgba(32,20,10,.06) 45%,transparent 100%)}
 .book-sheet.is-ahead{transform:rotateY(0deg);pointer-events:none;opacity:1}
-.book-sheet.is-active{transform:rotateY(0deg);pointer-events:auto;opacity:1;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
-.book-sheet.is-cover.is-active{box-shadow:0 16px 34px -14px rgba(24,6,10,.65)}
+.book-sheet.is-active{transform:rotateY(0deg);pointer-events:auto;opacity:1;box-shadow:0 12px 26px -14px rgba(0,0,0,.4)}
+.book-sheet.is-cover.is-active{box-shadow:0 24px 44px -18px rgba(0,0,0,.85)}
 .book-sheet.is-flipped{visibility:hidden;pointer-events:none}
-.turn-layer{position:absolute;z-index:6;pointer-events:none}
+.turn-layer{position:absolute;z-index:6;pointer-events:none;will-change:transform;transform:translateZ(0)}
 .book-sheet.is-hidden-far{display:none}
 
 .sheet-inner{position:relative;width:100%;height:100%;display:flex;background:#FAF6EE}
 .book-sheet.is-cover .sheet-inner{background:#2B0C13}
 .sheet-inner canvas{display:block;width:100%;height:100%;object-fit:contain}
 .book-sheet.is-cover .sheet-inner canvas{object-fit:cover}
+.sheet-page{width:100%;height:100%}
 .sheet-placeholder{width:100%;height:100%;display:grid;place-items:center;font-size:13px;color:#6A655A;background:#FAF6EE;padding:18px;text-align:center}
 .book-sheet.is-cover .sheet-placeholder{background:#2B0C13;color:rgba(250,246,238,.78)}
 
-/* Subtle tap zones on the left/right edges for one-thumb flipping */
 .book-tap-zone{position:absolute;top:0;bottom:0;width:24%;z-index:8;background:none;border:0;padding:0;cursor:pointer}
-.book-tap-zone.left{left:0}
-.book-tap-zone.right{right:0}
+.book-tap-zone.left{left:0}.book-tap-zone.right{right:0}
 .book-tap-zone:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 
-.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 14px;background:var(--tint)}
-.nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
-.nav-arrow:hover:not([disabled]){border-color:var(--gold);background:var(--paper)}
-.nav-arrow[disabled]{opacity:.38;cursor:not-allowed}
+.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px 14px;background:#150709}
+.nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;min-width:92px;padding:0 14px;border-radius:999px;border:1px solid rgba(215,165,44,.42);background:transparent;color:#F3DC9B;font:600 12.5px Inter,sans-serif;letter-spacing:.045em;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+.nav-arrow:hover:not([disabled]){background:rgba(215,165,44,.14);border-color:#D7A52C}
+.nav-arrow[disabled]{opacity:.28;cursor:not-allowed}
 .nav-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.page-counter{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
-.page-counter span{display:block;font-size:10px;font-weight:500;letter-spacing:.1em;opacity:.82;margin-top:1px}
-.pdf-progress{height:3px;width:100%;background:var(--line);overflow:hidden}
-.pdf-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width .35s ease}
+.page-counter{color:#F7F0E2;font:500 16.5px Newsreader,Georgia,serif;letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+.pdf-progress{display:flex;gap:3px;height:auto;padding:0 18px 16px;background:#150709}
+.pdf-progress i{flex:1;height:2px;border-radius:2px;background:rgba(247,240,226,.16);transition:background .35s ease}
+.pdf-progress i.on{background:#D7A52C}
 
-.pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:var(--muted)}
-.pdf-error{padding:26px 20px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--edge);border-radius:12px;background:var(--card)}
+.pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:rgba(247,240,226,.72)}
+.pdf-error{padding:26px 20px;text-align:center;font-size:13.5px;color:#4A463D;border:1px dashed var(--edge);border-radius:12px;background:#FAF6EE}
 .pdf-lock-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:var(--maroon-soft);display:flex;align-items:stretch}
 .pdf-lock-ghost{position:absolute;inset:0;filter:blur(7px) saturate(.9);opacity:.38;pointer-events:none;user-select:none;overflow:hidden}
 .pdf-lock-ghost canvas{width:100%;height:100%;object-fit:cover}
-.pdf-lock-card{position:relative;z-index:2;width:100%;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.84) 0%,rgba(43,12,19,.96) 100%);color:#FAF6EE}
-.lock-ic{width:48px;height:48px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.14);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 14px}
-.lock-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;color:#FAF6EE}
-.pdf-lock-card p{margin:0 auto 20px;max-width:26em;font-size:13.5px;line-height:1.55;color:rgba(250,246,238,.86)}
-.pdf-lock-card .btn{min-height:48px;font-size:14.5px;padding:0 24px}
-.pdf-lock-note{margin:12px 0 0;font-size:11.5px;color:rgba(250,246,238,.66)}
+.pdf-lock-card{position:relative;z-index:2;width:100%;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.86),rgba(30,8,13,.97));color:#FAF6EE}
+.lock-ic{width:46px;height:46px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.14);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 12px}
+.lock-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.2;color:#FAF6EE}
+.pdf-lock-card p{margin:0 auto 18px;max-width:24em;font-size:13.5px;line-height:1.5;color:rgba(250,246,238,.86)}
+.pdf-lock-card .btn{min-height:46px;font-size:14px;padding:0 22px}
+.pdf-lock-note{margin:10px 0 0;font-size:11.5px;color:rgba(250,246,238,.66)}
 
-.gift{margin:22px 0 0;padding:18px 18px 16px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--tint),transparent);text-align:left}
-.gift-eyebrow{margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
-.gift-title{margin:6px 0 12px;font:500 24px/1.2 Newsreader,serif}
+.gift{margin:20px 0 0;padding:18px 18px 16px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--tint),transparent);text-align:left}
+.gift-eyebrow{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.gift-title{margin:6px 0 12px;font:500 23px/1.2 Newsreader,serif;letter-spacing:.004em}
 .gift-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gift-list li{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px}
-.gift-list svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gift-list li{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;line-height:1.4}
+.gift-list svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ty-gift{margin:18px 0 0;font-size:13.5px;font-weight:600;color:var(--gold-ink)}
-.proof{margin-top:22px;font-size:13.5px;color:var(--muted);text-align:center}
-.quote{margin:26px 0 0;padding:16px 18px;border-left:2px solid var(--gold);color:var(--muted);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px}
-.quote small{display:block;font:500 12px Inter,sans-serif;font-style:normal;margin-top:6px;letter-spacing:.04em}
-footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}footer span{display:block}.f2{margin-top:4px;opacity:.85}
+.proof{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+.quote{margin:20px 0 0;padding:14px 16px;border-left:2px solid var(--gold);color:var(--muted);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px}
+.quote small{display:block;font:500 11.5px Inter,sans-serif;font-style:normal;margin-top:6px;letter-spacing:.04em}
+
+/* ---------- Editorial Corporate Footer ---------- */
+.site-footer{margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted)}
+.ft-top{display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:space-between}
+.ft-brand{display:flex;align-items:center;gap:11px}
+.ft-brand img{width:32px;height:32px;flex:none;object-fit:contain;display:block}
+.ft-name{font-family:Newsreader,Georgia,serif;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.2}
+.ft-sub{font-size:11.5px;color:var(--muted);letter-spacing:.03em;margin-top:2px;line-height:1.2}
+.ft-nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ft-nav a{font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .18s ease}
+.ft-nav a:hover{color:var(--gold-ink)}
+.ft-bottom{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;font-size:11.5px;letter-spacing:.02em;color:var(--muted)}
+.ft-domain{font-family:Newsreader,Georgia,serif;letter-spacing:.08em;color:var(--ink);opacity:.78}
+
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .demo{margin-top:14px;font-size:12px;color:var(--muted);border:1px dashed var(--edge);border-radius:10px;padding:8px 12px}
+
 .ty{text-align:center;padding:4px 0 0}
 .ty>*{animation:fade .8s ease both}.ty>:nth-child(2){animation-delay:.12s}.ty>:nth-child(3){animation-delay:.3s}.ty>:nth-child(4){animation-delay:.6s}
-.ty-eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
-.thanks{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(44px,13vw,60px);line-height:1.05;margin:8px 0 12px;color:var(--gold-ink)}
+.ty-eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink)}
+.thanks{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(44px,13vw,58px);line-height:1.05;margin:8px 0 12px;color:var(--gold-ink)}
 .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;max-width:200px}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}.orn svg{width:11px;height:11px;fill:var(--gold)}
 .kq{margin:0 auto;max-width:30em}.kq p{margin:0;font:italic 400 clamp(20px,5.6vw,23px)/1.45 Newsreader,Georgia,serif;text-wrap:balance}
-.kq footer{margin-top:12px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tyn{animation:fade .8s .9s ease both}
+.kq footer{margin-top:12px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(26,20,6,.42);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);animation:mfade .35s ease both}
 .box{--glass:rgba(255,253,247,.8);position:relative;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:34px 24px 24px;border-radius:28px;text-align:center;color:var(--ink);
  background:var(--glass);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(184,134,11,.55);
@@ -184,105 +221,60 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
 .box .btn{width:100%;margin-top:22px;min-height:50px;font-size:15px}
 @keyframes mfade{from{opacity:0}to{opacity:1}}@keyframes mpop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.modal{background:rgba(26,20,6,.7)}.box{background:var(--card)}}
-@media (max-width:440px){.vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px;background:var(--paper)}
- .vin input{height:54px;padding:0 18px;text-align:left}.vin button{width:100%;height:46px;font-size:15px}
- .reader-head{padding:16px}.book-viewport{padding:20px 24px 12px 16px}.pdf-nav-row{padding:14px 12px 12px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick svg{stroke-dashoffset:0}}
-/* ================= Refinement layer ================= */
-::selection{background:rgba(215,165,44,.32)}
-body{text-rendering:optimizeLegibility}
-header{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
-.stage{border-radius:18px;box-shadow:0 1px 2px rgba(40,25,5,.05),0 30px 60px -40px rgba(40,20,5,.45);position:relative;overflow:hidden}
-.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.stage h2{font-size:26px;margin-bottom:8px;text-wrap:balance}
-.stage .vault{margin-top:18px}
-.gold{background:linear-gradient(180deg,#EBC766,#CF9F27);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -14px rgba(150,105,5,.9)}
-.vin button,.dl-btn{background:linear-gradient(180deg,#EBC766,#CF9F27)}
-.perks{gap:0;border-top:1px solid var(--line)}
-.perks li{padding:16px 2px;border-bottom:1px solid var(--line);gap:16px}
-:root.is-member .perk-patron{display:none}
 
-/* Reader: one lit display case in both themes */
-.reader-sec{background:#1A090E;border:1px solid rgba(215,165,44,.34);border-radius:18px;color:#F7F0E2;box-shadow:0 40px 70px -40px rgba(30,6,12,.75);outline-offset:3px}
-.reader-sec:focus-visible{outline:2px solid var(--gold)}
-.reader-head{background:none;flex-wrap:nowrap;padding:20px 20px 16px;border-bottom:1px solid rgba(215,165,44,.18)}
-.reader-eyebrow{letter-spacing:.14em}
-.reader-title{font-size:23px;margin-top:5px}
-.reader-sub{color:rgba(247,240,226,.64);margin-top:5px}
-.book-viewport{padding:34px 28px 30px;background:radial-gradient(75% 60% at 50% 42%,rgba(226,174,82,.22),transparent 72%),linear-gradient(180deg,#210C12,#150709)}
-.book-scene{max-width:390px}
-.book-sheet.is-cover{border-color:rgba(232,194,100,.55)}
-/* gilded page edges (dynamic thickness controlled by --edge-w / --edge-r / --edge-op) */
-.book-frame::after,:root[data-theme="dark"] .book-frame::after{right:var(--edge-r);width:var(--edge-w);opacity:var(--edge-op);top:4px;bottom:4px;background:repeating-linear-gradient(90deg,#F2D88F 0,#C8992F 1px,#8A6417 2px,#E2BD62 3px);box-shadow:3px 8px 18px -4px rgba(0,0,0,.7)}
-.book-frame::before,:root[data-theme="dark"] .book-frame::before{bottom:-18px;height:34px;left:0;right:-14px;background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%)}
-.book-sheet.is-cover.is-active{box-shadow:0 26px 46px -18px rgba(0,0,0,.85)}
-.sheet-page{width:100%;height:100%}
-.pdf-loading{color:rgba(247,240,226,.72)}
-.pdf-error{background:#FAF6EE;color:#4A463D}
-.pdf-nav-row{background:#150709;padding:4px 18px 14px}
-.nav-arrow{height:44px;min-width:96px;background:transparent;border-color:rgba(215,165,44,.42);color:#F3DC9B}
-.nav-arrow:hover:not([disabled]){background:rgba(215,165,44,.14);border-color:#D7A52C}
-.nav-arrow[disabled]{opacity:.28}
-.page-counter{color:#F7F0E2;letter-spacing:0;text-transform:none;font:500 17px Newsreader,Georgia,serif}
-.pdf-progress{display:flex;gap:3px;height:auto;padding:0 18px 18px;background:#150709}
-.pdf-progress i{flex:1;width:auto;height:2px;border-radius:2px;background:rgba(247,240,226,.16);transition:background .35s}
-.pdf-progress i.on{background:#D7A52C}
-.pdf-lock-card{background:linear-gradient(180deg,rgba(75,21,32,.86),rgba(30,8,13,.97))}
-.err:empty{min-height:8px;margin-top:4px}
-@media (min-width:980px) and (max-width:1199px){
- .vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px}
- .vin input{height:52px;padding:0 18px}.vin button{width:100%;height:46px}
+@media (max-width:440px){
+ .vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px;background:var(--paper)}
+ .vin input{height:50px;padding:0 18px;text-align:left}.vin button{width:100%;height:44px;font-size:14.5px}
+ .reader-head{padding:14px 16px 12px}.book-viewport{padding:22px 24px 18px 18px}.pdf-nav-row{padding:4px 14px 12px}
 }
-
-/* ---------- Letter spacing ---------- */
-body{letter-spacing:.008em}
-h1{letter-spacing:-.018em;word-spacing:.04em}
-.stage h2,.reader-title,.gift-title,.thanks{letter-spacing:.004em}
-.brand{letter-spacing:.24em}.by{letter-spacing:.12em}
-.eyebrow,.ty-eyebrow{letter-spacing:.28em}
-.reader-eyebrow,.gift-eyebrow,.kq footer{letter-spacing:.24em}
-.btn,.vin button,.dl-btn,.nav-arrow{letter-spacing:.045em}
-.page-counter{letter-spacing:.06em}
-.lede,.perks span,.fine,.reader-sub{letter-spacing:.012em}
-.perks b{letter-spacing:.02em}
+@media (max-width:360px){
+ .sd-actions{flex-direction:column}
+}
+@media (min-width:600px){
+ .ft-top{flex-direction:row;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- Desktop ---------- */
 @media (min-width:980px){
- .wrap{max-width:1200px;padding:28px 40px 48px}
- header{margin-bottom:56px;padding-bottom:22px}
- .brand{font-size:17px}
- main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(410px,43vw,560px));grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"intro reader" "stage reader" "perks reader" "quote reader" "proof reader";column-gap:clamp(40px,5vw,72px);align-items:start}
- .intro{grid-area:intro}
- .stage{grid-area:stage;margin-top:8px;padding:30px 30px 26px}
- .perks{grid-area:perks;margin-top:32px}
+ .wrap{max-width:1180px;padding:28px 40px 48px}
+ header{margin-bottom:48px;padding-bottom:20px}
+ .brand{font-size:16.5px}
+ .brand img{width:34px;height:34px}
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(410px,43vw,540px));grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"intro reader" "stage reader" "meta reader" "quote reader" "proof reader";column-gap:clamp(44px,5vw,76px);align-items:start}
+ .intro{grid-area:intro;margin-bottom:12px}
+ .stage{grid-area:stage;margin-top:8px;padding:28px 28px 24px}
+ .quiet-meta{grid-area:meta;justify-content:flex-start}
  .quote{grid-area:quote}.proof{grid-area:proof;text-align:left}
  .reader-sec{grid-area:reader;margin:0;position:sticky;top:24px}
- h1{font-size:clamp(52px,5.2vw,68px);line-height:1.04;margin:20px 0 22px}
- .lede{font-size:18px;margin-bottom:30px}
- .reader-head{padding:22px 28px 18px}
- .book-viewport{padding:36px 40px 32px}
- /* keep the whole book and its controls inside one screen */
- .book-scene{max-width:clamp(300px,calc((100vh - 310px) * var(--ar,.707)),430px)}
- .pdf-nav-row{padding:4px 28px 16px}
- .pdf-progress{padding:0 28px 22px}
+ h1{font-size:clamp(50px,5vw,66px);line-height:1.04;margin:18px 0 16px}
+ .lede{font-size:17.5px}
+ .reader-head{padding:20px 26px 16px}
+ .book-viewport{padding:32px 38px 28px}
+ .book-scene{max-width:clamp(300px,calc((100vh - 300px) * var(--ar,.707)),420px)}
+ .pdf-nav-row{padding:4px 26px 14px}
+ .pdf-progress{padding:0 26px 20px}
  #jumpRow{display:none}
- footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}
+ .site-footer{margin-top:64px;padding-top:30px}
+}
+@media (min-width:980px) and (max-width:1199px){
+ .vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px}
+ .vin input{height:50px;padding:0 18px}.vin button{width:100%;height:44px}
 }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
  <header>
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5"/><path transform="translate(-.35 0)" d="M10 9.5h4.8v.8l-1.2.3v4.9l5-5-1.3-.2v-.8h4.5v.8l-1.4.4-3.7 3.7 4.7 7 1.3.3v.8h-5.2v-.8l1.2-.3-3.4-5.1-1.2 1.2v3.9l1.2.3v.8H10v-.8l1.3-.3V10.6l-1.3-.3z"/></svg><span class="bt"><span class="bn">Khair Books</span><span class="by"><i>by</i> Khair Publications</span></span></div>
+  <div class="brand"><img src="favicon.png" alt="Khair Books" /><span class="bt"><span class="bn">Khair Books</span><span class="by"><i>by</i> Khair Publications</span></span></div>
   <button class="theme" id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
  </header>
 
  <main>
   <div class="intro">
-  <p class="eyebrow">The founding reader list is open</p>
-  <h1>You already read our books. <em>Now go deeper.</em></h1>
-  <p class="lede">Khair Books is our companion home for <b>audio notes, practice PDFs, and essays</b> on Kashmir Shaivism. Start with our 14-page guide to Dhāraṇā 1: read the opening free, and unlock the rest with your email.</p>
+   <p class="eyebrow">Founding reader list</p>
+   <h1>You already read our books. <em>Now go deeper.</em></h1>
+   <p class="lede">Audio notes, practice guides, and essays on Kashmir Shaivism.</p>
   </div>
 
   <!-- Mini Practice Guide: Page 1 as full-bleed Cover, Pages 2-14 as inner pages -->
@@ -291,7 +283,7 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
     <div class="reader-meta">
      <p class="reader-eyebrow">Dhāraṇā 1 of 112</p>
      <h3 class="reader-title">The Two Poles of the Breath</h3>
-     <p class="reader-sub" id="readerSub">Practice guide with a 14-day tracker</p>
+     <p class="reader-sub" id="readerSub">14-page guide · Read the opening free</p>
     </div>
     <div class="reader-bar">
      <a class="dl-btn" id="dlBtn" href="#" hidden>
@@ -327,25 +319,26 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
    <div class="pdf-progress" id="pdfProgress" aria-hidden="true"></div>
   </section>
 
-  <!-- Login / Pre-registration Card (below PDF viewer) -->
+  <!-- Signup / Unlocked Card -->
   <section class="stage" id="stage" aria-live="polite">
    <div id="s1" class="fade">
-    <h2>Unlock the full guide</h2>
-    <p class="fine" style="margin:0;font-size:14px">All 14 pages, free, and your place as a founding reader. No password, no payment.</p>
+    <h2>Read all 14 pages free</h2>
+    <p class="fine" style="margin:0;font-size:13.5px">Plus your founding reader spot &amp; 1 free month of Patron at launch.</p>
     <form id="form" novalidate>
      <div class="vault" id="vault"><div class="vin">
       <input id="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="go" placeholder="you@example.com" aria-label="Your email address" aria-describedby="err" />
-      <button type="submit" id="go">Unlock all 14 pages</button>
+      <button type="submit" id="go">Unlock guide</button>
      </div></div>
      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
      <p class="err" id="err" role="alert"></p>
-     <p class="fine">Your email is used only for your Khair Books account. We never sell or share it.</p>
+     <p class="fine">No password, no payment. Never sold or shared.</p>
     </form>
    </div>
+
    <!-- done -->
    <div id="sd" hidden>
     <h2 style="margin:0 0 4px">You’re pre-registered.</h2>
-    <p class="fine tyn" style="font-size:14px;margin-top:12px;text-align:center" id="doneP">All 14 pages of <b>Dhāraṇā 1: The Two Poles of the Breath</b> are now yours to read and download.</p>
+    <p class="fine" style="font-size:13.5px;margin-top:8px;text-align:center" id="doneP">All 14 pages of <b>Dhāraṇā 1</b> are unlocked above to read and download.</p>
     <div class="row" id="jumpRow" style="margin-top:14px">
      <button type="button" class="btn btn-maroon" id="jumpPdf">Open the guide</button>
     </div>
@@ -356,25 +349,51 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
       <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed technique practice PDFs</b></span></li>
       <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b> — may include an audio note or gift card</span></li>
      </ul>
-     <p class="fine" style="margin:12px 0 0">Your month starts the day Khair Books opens. No payment details needed.</p>
+     <p class="fine" style="margin:12px 0 0">Starts the day Khair Books opens. No payment details needed.</p>
     </div>
-    <div style="margin-top:18px;text-align:center">
-     <button type="button" id="share" style="background:none;border:0;padding:8px 4px;font:500 14px Inter,sans-serif;color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer">Invite a fellow reader</button>
-     <p class="fine" style="margin:2px 0 0">Founding readers can bring one person in with them.</p>
+    <div class="sd-actions">
+     <button type="button" class="sd-btn sd-btn-invite" id="share">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span id="shareTxt">Invite a friend</span>
+     </button>
+     <button type="button" class="sd-btn sd-btn-switch" id="switchEmail">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <span>Use different email</span>
+     </button>
     </div>
    </div>
   </section>
 
-  <ul class="perks" aria-label="What founding readers receive">
-   <li><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Early entry on launch day</b><span>Pre-registered readers get into Khair Books before it opens to everyone. Just log in with the email you signed up with.</span></div></li>
-   <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><div><b>A launch-day gift</b><span>Your first essay or audio note, free.</span></div></li>
-   <li class="perk-patron"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h7.5a2.5 2.5 0 0 1 0 5h-5a2.5 2.5 0 0 0 0 5H17"/></svg><div><b>1 month of Patron, free</b><span>2 detailed technique practice PDFs and a special gift (audio note or gift card), from launch day.</span></div></li>
+  <ul class="quiet-meta" aria-label="Included for founding readers">
+   <li>Early launch entry</li>
+   <li>2 practice PDFs</li>
+   <li>1 free month of Patron</li>
   </ul>
 
   <p class="quote" id="quote" hidden></p>
   <p class="proof" id="proof" hidden></p>
  </main>
- <footer><span class="f1">Khair Publications by Krithik Khair, India</span></footer>
+
+ <footer class="site-footer" aria-label="Khair Publications">
+  <div class="ft-top">
+   <div class="ft-brand">
+    <img src="favicon.png" alt="Khair Books" />
+    <div>
+     <div class="ft-name">Khair Books</div>
+     <div class="ft-sub">Khair Publications · Jammu &amp; Kashmir, India</div>
+    </div>
+   </div>
+   <nav class="ft-nav" aria-label="Footer navigation">
+    <a href="#pdfReader">Guide</a>
+    <a href="#stage">Pre-Register</a>
+    <a href="#top">Top ↑</a>
+   </nav>
+  </div>
+  <div class="ft-bottom">
+   <span>&copy; 2026 Khair Publications. All rights reserved.</span>
+   <span class="ft-domain">khairbooks.com</span>
+  </div>
+ </footer>
 </div>
 
 <div class="modal" id="modal" hidden>
@@ -394,13 +413,10 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
 <script>
 /* ================= EDIT HERE ================= */
 var CONFIG = {
-  // Upload your PDF into your GitHub repo root with this filename (no spaces).
   pdfUrl: "vbt-dharana-01.pdf",
   pdfFileName: "Khair_Books_VBT_Dharana_01.pdf",
   previewPages: 2,
-  // Bumping this key forces every browser to show the login screen again.
   storageKey: "khair-joined-v2",
-  // Google Apps Script web app URL. Empty = demo mode.
   endpoint: "https://script.google.com/macros/s/AKfycbxsvkMeepXXWCTElkqhiNt9VUtIvD2l0XQwRtxbb4aIBVIqySVgTMvpyQ_XMoYw3yoC/exec",
   showCountFrom: 25,
   quote: "", quoteBy: ""
@@ -419,7 +435,6 @@ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var src=(/[?&](?:src|utm_source)=([^&]+)/.exec(location.search)||[])[1]||"direct";
 try{src=decodeURIComponent(src).slice(0,40)}catch(e){}
 
-/* Clear legacy login flag so every browser resets cleanly to the login screen */
 try{localStorage.removeItem("khair-joined")}catch(e){}
 try{if(localStorage.getItem(CONFIG.storageKey)==="1")unlocked=true}catch(e){}
 
@@ -474,7 +489,7 @@ function syncReaderChrome(total){
     dl.setAttribute("download",CONFIG.pdfFileName);
     dl.setAttribute("aria-label","Download full "+totalPages+"-page PDF");
   }
-  $("readerSub").textContent=unlocked?"All "+totalPages+" pages unlocked":"Practice guide with a 14-day tracker";
+  $("readerSub").textContent=unlocked?"All "+totalPages+" pages unlocked":totalPages+"-page guide · Read the opening free";
 }
 
 function updateBookState(){
@@ -497,11 +512,11 @@ function updateBookState(){
     }
   }
 
-  /* Dynamically shrink/grow the gilded right-side page stack based on remaining pages */
+  /* Dynamically shrink/grow the cream paper block on the right based on remaining pages */
   var frame=$("bookFrame");
   if(frame){
     var denom=Math.max(1,totalPages-1);
-    var rem=unlocked ? Math.max(0,totalPages-1-currentSlide) : Math.max(0,totalPages-1-currentSlide);
+    var rem=Math.max(0,totalPages-1-currentSlide);
     var wPx=Math.round((rem/denom)*10);
     if(currentSlide>=n-1 && unlocked) wPx=0;
     frame.style.setProperty("--edge-w",wPx+"px");
@@ -527,7 +542,7 @@ function updateBookState(){
   else counter.textContent="Page "+currentSlide+" of "+innerTotal;
 }
 
-/* The hard cover swings on its hinge; paper pages peel from the lower corner */
+/* Smooth page turn: cover swings on its hinge; inner pages peel from the lower corner */
 var turn=null;
 
 function pageTexture(i,W,H,d){
@@ -535,26 +550,28 @@ function pageTexture(i,W,H,d){
   if(!src)return null;
   var c=document.createElement("canvas");c.width=Math.round(W*d);c.height=Math.round(H*d);
   var x=c.getContext("2d"),cover=i===0;
+  x.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in x)x.imageSmoothingQuality="high";
   x.fillStyle=cover?"#2B0C13":"#FAF6EE";x.fillRect(0,0,c.width,c.height);
   var f=(cover?Math.max:Math.min)(c.width/src.width,c.height/src.height),w=src.width*f,h=src.height*f;
   x.drawImage(src,(c.width-w)/2,(c.height-h)/2,w,h);
   var g=x.createLinearGradient(0,0,18*d,0);
-  g.addColorStop(0,"rgba(20,8,4,"+(cover?.45:.18)+")");g.addColorStop(1,"rgba(20,8,4,0)");
+  g.addColorStop(0,"rgba(20,8,4,"+(cover?.44:.18)+")");g.addColorStop(1,"rgba(20,8,4,0)");
   x.fillStyle=g;x.fillRect(0,0,18*d,c.height);
   return c;
 }
 
 function drawTurn(p){
   if(!turn.cover){drawFold(p);return}
-  var t=turn,x=t.x,W=t.W,H=t.H,N=60,D=W*7,du=W/N,sw=t.tex.width/N;
+  var t=turn,x=t.x,W=t.W,H=t.H,N=72,D=W*7,du=W/N,sw=t.tex.width/N;
   var px=0,pz=0,cy=t.top+H/2,maxX=0;
   t.p=p;
   x.setTransform(t.d,0,0,t.d,0,0);x.clearRect(0,0,t.cw,t.ch);
+  x.imageSmoothingEnabled=true;
   var strips=[];
+  var a=Math.PI*p,ca=Math.cos(a),sa=Math.sin(a);
   for(var i=0;i<N;i++){
-    var u=(i+.5)/N;
-    var a=Math.PI*p;
-    var nx=px+Math.cos(a)*du,nz=pz+Math.sin(a)*du;
+    var nx=px+ca*du,nz=pz+sa*du;
     var k0=D/(D-pz),k1=D/(D-nz),x0=t.left+px*k0,x1=t.left+nx*k1;
     strips.push({i:i,a:a,x0:x0,x1:x1,k:(k0+k1)/2,z:(pz+nz)/2});
     if(x1>maxX)maxX=x1;
@@ -562,25 +579,26 @@ function drawTurn(p){
   }
   var sh=Math.sin(Math.PI*p);
   if(sh>.01){
-    var sx=Math.max(t.left,maxX-6),g=x.createLinearGradient(sx,0,sx+W*.3,0);
-    g.addColorStop(0,"rgba(15,5,3,"+(.38*sh)+")");g.addColorStop(1,"rgba(15,5,3,0)");
+    var sx=Math.max(t.left,maxX-6),g=x.createLinearGradient(sx,0,sx+W*.32,0);
+    g.addColorStop(0,"rgba(15,5,3,"+(.36*sh)+")");g.addColorStop(1,"rgba(15,5,3,0)");
     x.fillStyle=g;x.fillRect(sx,t.top,Math.max(0,t.left+W-sx),H);
   }
   strips.sort(function(m,n){return m.z-n.z});
-  x.globalAlpha=p>.86?Math.max(0,(1-p)/.14):1;
-  strips.forEach(function(s){
-    var h=H*s.k,y=cy-h/2,l=Math.min(s.x0,s.x1),w=Math.abs(s.x1-s.x0)+.7,c=Math.cos(s.a);
-    if(c>=0){
+  if(p>.78){var fp=(1-p)/.22;x.globalAlpha=fp*fp*(3-2*fp)}else{x.globalAlpha=1}
+  var absC=Math.abs(ca),dark=(1-absC)*.28,light=Math.max(0,Math.sin(a*2))*.045;
+  for(var sIdx=0;sIdx<strips.length;sIdx++){
+    var s=strips[sIdx];
+    var h=H*s.k,y=cy-h/2,l=Math.min(s.x0,s.x1),w=Math.abs(s.x1-s.x0)+.85;
+    if(ca>=0){
       x.drawImage(t.tex,s.i*sw,0,sw,t.tex.height,l,y,w,h);
     }else{
       x.fillStyle="#3A121C";x.fillRect(l,y,w,h);
-      if((s.i===3||s.i===N-4)){x.fillStyle="rgba(215,165,44,.5)";x.fillRect(l,y+14,1,h-28)}
+      if(s.i===3||s.i===N-4){x.fillStyle="rgba(215,165,44,.42)";x.fillRect(l,y+14,1,h-28)}
     }
-    var dark=(1-Math.abs(c))*.3,light=Math.max(0,Math.sin(s.a*2))*.05;
     if(dark>.004){x.fillStyle="rgba(25,10,6,"+dark+")";x.fillRect(l,y,w,h)}
     if(light>.004){x.fillStyle="rgba(255,240,205,"+light+")";x.fillRect(l,y,w,h)}
-    if(s.i===N-1){x.fillStyle="rgba(215,165,44,.85)";x.fillRect(s.x1-.8,y,1.4,h)}
-  });
+    if(s.i===N-1){x.fillStyle="rgba(235,225,204,.82)";x.fillRect(s.x1-.8,y,1.4,h)}
+  }
   x.globalAlpha=1;
 }
 
@@ -605,30 +623,31 @@ function drawFold(p){
   var t=turn,x=t.x,W=t.W,H=t.H;
   t.p=p;
   x.setTransform(t.d,0,0,t.d,0,0);x.clearRect(0,0,t.cw,t.ch);
+  x.imageSmoothingEnabled=true;
   x.save();x.translate(t.left,t.top);
-  x.globalAlpha=p>.82?Math.max(0,(1-p)/.18):1;
+  if(p>.78){var fp=(1-p)/.22;x.globalAlpha=fp*fp*(3-2*fp)}else{x.globalAlpha=1}
   var page=[[0,0],[W,0],[W,H],[0,H]];
-  var a=Math.PI*Math.max(.001,p),P=[W*Math.cos(a),H-W*Math.sin(a)*.32],C=[W,H];
+  var a=Math.PI*Math.max(.001,p),P=[W*Math.cos(a),H-W*Math.sin(a)*.3],C=[W,H];
   var dx=C[0]-P[0],dy=C[1]-P[1],len=Math.sqrt(dx*dx+dy*dy)||1,n=[dx/len,dy/len],back=[-n[0],-n[1]];
   var m=[(C[0]+P[0])/2,(C[1]+P[1])/2];
   var flat=halfPlane(page,m,n,-1),lifted=halfPlane(page,m,n,1);
-  var soft=Math.sin(a),spread=Math.max(24,Math.min(len*.5,W*.55));
+  var soft=Math.sin(a),spread=Math.max(24,Math.min(len*.52,W*.56));
 
   if(flat.length>2){x.save();trace(x,flat);x.clip();x.drawImage(t.tex,0,0,W,H);x.restore()}
-  if(lifted.length>2){trace(x,lifted);band(x,m,n,spread*.8,[[0,"rgba(20,8,4,"+(.34*soft+.05)+")"],[1,"rgba(20,8,4,0)"]])}
+  if(lifted.length>2){trace(x,lifted);band(x,m,n,spread*.82,[[0,"rgba(20,8,4,"+(.3*soft+.04)+")"],[1,"rgba(20,8,4,0)"]])}
   if(lifted.length>2){
     var flap=lifted.map(function(q){var d=(q[0]-m[0])*n[0]+(q[1]-m[1])*n[1];return [q[0]-2*d*n[0],q[1]-2*d*n[1]]});
     x.save();
-    trace(x,flap);x.shadowColor="rgba(20,8,4,.42)";x.shadowBlur=28*t.d;x.shadowOffsetX=-6*t.d;x.shadowOffsetY=6*t.d;
+    trace(x,flap);x.shadowColor="rgba(20,8,4,.36)";x.shadowBlur=24*t.d;x.shadowOffsetX=-5*t.d;x.shadowOffsetY=5*t.d;
     x.fillStyle="#F6F0E3";x.fill();x.shadowColor="transparent";
     x.clip();
     var k=2*(m[0]*n[0]+m[1]*n[1]),al=x.globalAlpha;
     x.save();x.transform(1-2*n[0]*n[0],-2*n[0]*n[1],-2*n[0]*n[1],1-2*n[1]*n[1],k*n[0],k*n[1]);
-    x.globalAlpha=al*.07;x.drawImage(t.tex,0,0,W,H);x.restore();
+    x.globalAlpha=al*.065;x.drawImage(t.tex,0,0,W,H);x.restore();
     trace(x,flap);
-    band(x,m,back,spread,[[0,"rgba(60,36,16,.24)"],[.16,"rgba(255,255,255,.55)"],[.45,"rgba(255,255,255,0)"],[1,"rgba(60,36,16,.13)"]]);
+    band(x,m,back,spread,[[0,"rgba(60,36,16,.2)"],[.18,"rgba(255,255,255,.52)"],[.46,"rgba(255,255,255,0)"],[1,"rgba(60,36,16,.11)"]]);
     x.restore();
-    trace(x,flap);x.strokeStyle="rgba(184,134,11,.65)";x.lineWidth=1;x.stroke();
+    trace(x,flap);x.strokeStyle="rgba(210,196,170,.75)";x.lineWidth=1;x.stroke();
   }
   x.restore();x.globalAlpha=1;
 }
@@ -657,14 +676,19 @@ function endTurn(done){
   t.el.remove();
 }
 
+function easeInOutCubic(k){return k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+function easeOutQuart(k){return 1-Math.pow(1-k,4)}
+
 function settle(done){
   var t=turn,start=t.p,goal=(t.dir>0)===done?1:0,t0=null;
-  var dur=Math.max(320,(t.cover?1300:1150)*Math.abs(goal-start));
+  var dist=Math.abs(goal-start);
+  var dur=Math.max(260,(t.cover?980:860)*Math.max(.35,dist));
+  var fromDrag=dist<.95;
   t.raf=requestAnimationFrame(function step(now){
     if(turn!==t)return;
     if(t0===null)t0=now;
     var k=Math.min(1,(now-t0)/dur);
-    var e=Math.abs(goal-start)<.98?1-Math.pow(1-k,3):-(Math.cos(Math.PI*k)-1)/2;
+    var e=fromDrag?easeOutQuart(k):easeInOutCubic(k);
     drawTurn(start+(goal-start)*e);
     if(k<1)t.raf=requestAnimationFrame(step);else endTurn(done);
   });
@@ -691,8 +715,8 @@ $("pdfReader").addEventListener("keydown",function(e){
   else if(e.key==="ArrowRight"){e.preventDefault();flipTo(currentSlide+1)}
 });
 
-/* Drag the page with a finger or mouse */
-var drag=null,swallowClick=false;
+/* Drag the page with a finger or mouse (rAF-throttled for 60fps smoothness) */
+var drag=null,swallowClick=false,dragRaf=0,dragPendingP=null;
 var scene=$("bookScene");
 scene.addEventListener("pointerdown",function(e){
   swallowClick=false;
@@ -711,14 +735,22 @@ scene.addEventListener("pointermove",function(e){
   }
   drag.v=e.clientX-drag.last;drag.last=e.clientX;
   if(drag.turning&&turn){
-    var m=Math.min(1,Math.max(0,-drag.dir*dx/(turn.W*1.1)));
-    drawTurn(drag.dir>0?m:1-m);
+    var m=Math.min(1,Math.max(0,-drag.dir*dx/(turn.W*1.05)));
+    dragPendingP=drag.dir>0?m:1-m;
+    if(!dragRaf){
+      dragRaf=requestAnimationFrame(function(){
+        dragRaf=0;
+        if(turn&&dragPendingP!==null)drawTurn(dragPendingP);
+      });
+    }
   }
 });
 function release(e){
   var g=drag;drag=null;
+  if(dragRaf){cancelAnimationFrame(dragRaf);dragRaf=0}
+  dragPendingP=null;
   if(!g||!g.on)return;
-  var dx=e.clientX-g.x,ok=e.type==="pointerup"&&(-g.dir*g.v>4||-g.dir*dx>70);
+  var dx=e.clientX-g.x,ok=e.type==="pointerup"&&(-g.dir*g.v>3.5||-g.dir*dx>62);
   if(g.turning&&turn)settle(ok);
   else if(ok)flipTo(currentSlide+g.dir);
 }
@@ -806,9 +838,9 @@ async function renderPdfView(){
         '<div class="pdf-lock-card">'+
           '<div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
           '<h3>'+(totalPages-limit)+' more pages locked</h3>'+
-          '<p>Continue flipping to the Sanskrit verse, word-by-word guide, heart & dvādaśānta map, timed 15-minute session, troubleshooting, practice card, and 14-day tracker.</p>'+
+          '<p>Unlock the full Sanskrit verse, practice map, 15-minute session, and 14-day tracker.</p>'+
           '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+totalPages+' pages</button>'+
-          '<p class="pdf-lock-note">Free. Includes the PDF download.</p>'+
+          '<p class="pdf-lock-note">Free. Includes PDF download.</p>'+
         '</div>'+
       '</div>';
     stack.appendChild(lockSheet);
@@ -861,7 +893,7 @@ $("form").addEventListener("submit",function(ev){
   var b=$("go");b.disabled=true;b.textContent="Unlocking…";
   post({action:"join",email:v,source:src,consent:"pre-registered for Khair Books account + VBT Dharana 1 PDF",page:location.pathname,ua:navigator.userAgent.slice(0,120)})
    .then(function(r){ if(r==="demo")saveLocal(v); done(v,r==="demo") })
-   .catch(function(){b.disabled=false;b.textContent="Unlock all 14 pages";$("err").textContent="Could not save just now. Check your connection and tap again."});
+   .catch(function(){b.disabled=false;b.textContent="Unlock guide";$("err").textContent="Could not save just now. Check your connection and tap again."});
 });
 
 function done(v,demo){
@@ -877,8 +909,25 @@ function done(v,demo){
   if(navigator.vibrate){try{navigator.vibrate([14,40,20])}catch(e){}}
 }
 
-/* returning readers */
 if(unlocked){show("sd")}
+
+/* ---------- Register with a different email ---------- */
+$("switchEmail").addEventListener("click",function(){
+  unlocked=false;
+  email="";
+  try{localStorage.removeItem(CONFIG.storageKey)}catch(e){}
+  var demos=$("sd").querySelectorAll(".demo");
+  for(var i=0;i<demos.length;i++)demos[i].remove();
+  $("go").disabled=false;
+  $("go").textContent="Unlock guide";
+  $("email").value="";
+  $("err").textContent="";
+  $("vault").classList.remove("ok");
+  show("s1");
+  syncReaderChrome(pdfDoc?pdfDoc.numPages:14);
+  if(pdfDoc){renderPdfView()}
+  setTimeout(function(){$("email").focus({preventScroll:true})},120);
+});
 
 /* modal */
 var lastFocus=null;
@@ -889,14 +938,13 @@ $("modal").addEventListener("click",function(e){if(e.target===this)closeModal()}
 document.addEventListener("keydown",function(e){if($("modal").hidden)return;if(e.key==="Escape")closeModal();if(e.key==="Tab"){e.preventDefault();$("mClose").focus()}});
 
 $("share").addEventListener("click",function(){
-  var url=location.origin+location.pathname+"?src=friend";var b=this;
+  var url=location.origin+location.pathname+"?src=friend";var txt=$("shareTxt");
   var msg="I’m pre-registered for Khair Books. Free 14-page Dhāraṇā 1 guide and a month of Patron at launch:";
-  var ok=function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Invite a fellow reader"},1800)};
+  var ok=function(){txt.textContent="Link copied";setTimeout(function(){txt.textContent="Invite a friend"},1800)};
   if(navigator.share){navigator.share({title:"Khair Books",text:msg,url:url}).catch(function(){})}
   else if(navigator.clipboard){navigator.clipboard.writeText(msg+" "+url).then(ok,ok)}else ok();
 });
 
-/* honest social proof */
 if(CONFIG.endpoint){fetch(CONFIG.endpoint).then(function(r){return r.json()}).then(function(j){
   if(j&&j.count>=CONFIG.showCountFrom){$("proof").textContent=j.count+" readers have already joined.";$("proof").hidden=false}}).catch(function(){})}
 if(CONFIG.quote){$("quote").innerHTML="";$("quote").appendChild(document.createTextNode("“"+CONFIG.quote+"”"));var s=document.createElement("small");s.textContent=CONFIG.quoteBy;$("quote").appendChild(s);$("quote").hidden=false}
