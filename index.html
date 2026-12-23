@@ -44,9 +44,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(215,165,44,.5)}50%{box-shadow:0 0 0 7px rgba(215,165,44,0)}}
 h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(36px,10.5vw,52px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:italic;color:var(--gold-ink)}
-.lede{color:var(--muted);font-size:16.5px;margin:0 0 26px;max-width:34em}
+.lede{color:var(--muted);font-size:16.5px;margin:0 0 24px;max-width:34em}
 .lede b{color:var(--ink);font-weight:600}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 24px 60px -34px rgba(0,0,0,.55)}
+.stage{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 24px 60px -34px rgba(0,0,0,.55)}
 .stage h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.25;margin:0 0 6px}
 .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .bars{display:flex;gap:4px;flex:1;max-width:90px}.bars i{height:3px;flex:1;border-radius:3px;background:var(--line)}.bars i.on{background:var(--gold)}
@@ -75,8 +75,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .perks svg{width:19px;height:19px;flex:none;margin-top:2px;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .perks b{display:block;font-weight:600;line-height:1.35;margin-bottom:2px}.perks span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 
-/* ---------- PDF Preview & Unlock Reader ---------- */
-.reader-sec{margin-top:34px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 24px 60px -38px rgba(0,0,0,.5)}
+/* ---------- Premium Horizontal PDF Viewer ---------- */
+.reader-sec{margin-top:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 24px 60px -38px rgba(0,0,0,.5)}
 .reader-head{padding:18px 20px;background:linear-gradient(155deg,#4B1520 0%,#2B0C13 100%);color:#FAF6EE;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(215,165,44,.4)}
 .reader-meta{min-width:0}
 .reader-eyebrow{margin:0;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E6C267}
@@ -88,22 +88,36 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .dl-btn.locked{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:rgba(250,246,238,.75)}
 .status-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.1);color:#F3DC9B;border:1px solid rgba(215,165,44,.4)}
 .status-pill svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2}
-.pdf-stage{padding:18px 16px;background:var(--tint);display:grid;gap:14px}
-.pdf-page{width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF;box-shadow:0 10px 26px -18px rgba(0,0,0,.45)}
+
+.pdf-viewport-wrap{position:relative;background:var(--tint)}
+.pdf-track{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:18px 16px 14px;gap:14px}
+.pdf-track::-webkit-scrollbar{display:none}
+.pdf-slide{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;min-width:0}
+.pdf-page{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF;box-shadow:0 16px 34px -20px rgba(0,0,0,.48)}
 .pdf-page canvas{display:block;width:100%;height:auto}
-.pdf-page-num{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
-.pdf-loading{padding:36px 20px;text-align:center;font-size:14px;color:var(--muted)}
-.pdf-error{padding:24px 20px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--edge);border-radius:12px;background:var(--card)}
-.pdf-lock-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(184,134,11,.5);background:var(--maroon-soft)}
-.pdf-lock-ghost{filter:blur(6px) saturate(.9);opacity:.38;pointer-events:none;user-select:none;max-height:290px;overflow:hidden;padding:12px}
-.pdf-lock-card{position:relative;padding:28px 20px 26px;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.92) 0%,rgba(43,12,19,.98) 100%);color:#FAF6EE;border-top:1px solid rgba(215,165,44,.45)}
-.pdf-lock-wrap.has-ghost .pdf-lock-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:0;background:linear-gradient(180deg,rgba(75,21,32,.78) 0%,rgba(43,12,19,.95) 100%)}
-.lock-ic{width:46px;height:46px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.14);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 12px}
-.lock-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pdf-lock-card h3{margin:0 0 6px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;color:#FAF6EE}
-.pdf-lock-card p{margin:0 auto 18px;max-width:30em;font-size:13.5px;line-height:1.55;color:rgba(250,246,238,.86)}
+.pdf-page-num{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
+
+.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 16px 14px;background:var(--tint)}
+.nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+.nav-arrow:hover:not([disabled]){border-color:var(--gold);background:var(--paper)}
+.nav-arrow[disabled]{opacity:.38;cursor:not-allowed}
+.nav-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.page-counter{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.page-counter span{display:block;font-size:10px;font-weight:500;letter-spacing:.1em;opacity:.8;margin-top:1px}
+.pdf-progress{height:3px;width:100%;background:var(--line);overflow:hidden}
+.pdf-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width .25s ease}
+
+.pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:var(--muted);width:100%}
+.pdf-error{padding:26px 20px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--edge);border-radius:12px;background:var(--card);width:100%}
+.pdf-lock-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(184,134,11,.5);background:var(--maroon-soft);min-height:360px;height:100%;display:flex;align-items:stretch}
+.pdf-lock-ghost{position:absolute;inset:0;filter:blur(7px) saturate(.9);opacity:.38;pointer-events:none;user-select:none;overflow:hidden;padding:12px}
+.pdf-lock-card{position:relative;z-index:2;width:100%;padding:32px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.84) 0%,rgba(43,12,19,.96) 100%);color:#FAF6EE}
+.lock-ic{width:48px;height:48px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.14);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 14px}
+.lock-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:25px;line-height:1.2;color:#FAF6EE}
+.pdf-lock-card p{margin:0 auto 20px;max-width:28em;font-size:13.5px;line-height:1.55;color:rgba(250,246,238,.86)}
 .pdf-lock-card .btn{min-height:48px;font-size:14.5px;padding:0 24px}
-.pdf-lock-note{margin:10px 0 0;font-size:11.5px;color:rgba(250,246,238,.66)}
+.pdf-lock-note{margin:12px 0 0;font-size:11.5px;color:rgba(250,246,238,.66)}
 .reader-foot{padding:12px 18px;background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 .reader-foot a{color:var(--gold-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
@@ -140,7 +154,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.modal{background:rgba(26,20,6,.7)}.box{background:var(--card)}}
 @media (max-width:440px){.vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px;background:var(--paper)}
  .vin input{height:54px;padding:0 18px;text-align:left}.vin button{width:100%;height:46px;font-size:15px}
- .reader-head{padding:16px}.pdf-stage{padding:14px 12px}}
+ .reader-head{padding:16px}.pdf-track{padding:14px 12px 12px}.pdf-nav-row{padding:2px 12px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick svg{stroke-dashoffset:0}}
 </style>
 </head>
@@ -154,8 +168,53 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
  <main>
   <p class="eyebrow"><span class="pulse"></span>Founding reader list · Now open</p>
   <h1>You already read our books. <em>Now go deeper.</em></h1>
-  <p class="lede">Khair Books is our companion home for <b>audio notes, practice PDFs, and essays</b> on Kashmir Shaivism. Preview the first two pages of Dhāraṇā 1 below—free signup unlocks all 14 pages.</p>
+  <p class="lede">Khair Books is our companion home for <b>audio notes, practice PDFs, and essays</b> on Kashmir Shaivism. Swipe through the first two pages of Dhāraṇā 1 below—free signup unlocks all 14 pages.</p>
 
+  <!-- Interactive Left-to-Right PDF Viewer (above login card) -->
+  <section class="reader-sec" id="pdfReader" aria-label="Practice Guide PDF Preview" tabindex="0">
+   <div class="reader-head">
+    <div class="reader-meta">
+     <p class="reader-eyebrow">Khair Premium Edition · Dhāraṇā 1 of 112</p>
+     <h3 class="reader-title">The Two Poles of the Breath</h3>
+     <p class="reader-sub" id="readerSub">Previewing pages 1–2 of 14 · Swipe left to right</p>
+    </div>
+    <div class="reader-bar">
+     <span class="status-pill" id="lockPill">
+      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span id="lockPillTxt">Preview</span>
+     </span>
+     <a class="dl-btn locked" id="dlBtn" href="#stage" aria-label="Sign up to download PDF">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span id="dlTxt">Unlock PDF</span>
+     </a>
+    </div>
+   </div>
+
+   <div class="pdf-viewport-wrap">
+    <div class="pdf-track" id="pdfTrack" role="region" aria-label="PDF pages carousel">
+     <div class="pdf-loading" id="pdfLoading">Loading pages 1–2 preview…</div>
+    </div>
+    <div class="pdf-nav-row" id="pdfNavRow">
+     <button type="button" class="nav-arrow" id="prevBtn" aria-label="Previous page" disabled>
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Prev</span>
+     </button>
+     <div class="page-counter" id="pageCounter">Page 1 of 14<span>Swipe or use arrows</span></div>
+     <button type="button" class="nav-arrow" id="nextBtn" aria-label="Next page">
+      <span>Next</span>
+      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+     </button>
+    </div>
+    <div class="pdf-progress"><i id="pdfProgress"></i></div>
+   </div>
+
+   <div class="reader-foot">
+    <span id="readerFootTxt">Showing 2 of 14 pages · 15-minute practice & 14-day tracker inside.</span>
+    <a href="#stage" id="readerFootLink">Sign up free →</a>
+   </div>
+  </section>
+
+  <!-- Login / Pre-registration Card (below PDF viewer) -->
   <section class="stage" id="stage" aria-live="polite">
    <!-- step 1 -->
    <div id="s1" class="fade">
@@ -178,21 +237,21 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
      </div></div>
      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
      <p class="err" id="err" role="alert"></p>
-     <p class="fine">Pre-registering unlocks the full 14-page PDF below and reserves your founding reader place. We never sell or share your email.</p>
+     <p class="fine">Pre-registering unlocks the full 14-page PDF above and reserves your founding reader place. We never sell or share your email.</p>
     </form>
    </div>
    <!-- not now -->
    <div id="sn" hidden>
     <h2>No problem at all.</h2>
-    <p class="fine" style="font-size:14.5px;margin-top:8px">Pages 1–2 of the practice guide stay open below, and our books on Amazon are always available. If you decide to unlock the full 14 pages, your spot is one tap away.</p>
+    <p class="fine" style="font-size:14.5px;margin-top:8px">Pages 1–2 of the practice guide stay open above, and our books on Amazon are always available. If you decide to unlock the full 14 pages, your spot is one tap away.</p>
     <div class="row"><button class="btn gold" id="back" type="button">Actually, unlock my copy</button></div>
    </div>
    <!-- done -->
    <div id="sd" hidden>
     <h2 style="margin:0 0 4px">You’re pre-registered.</h2>
-    <p class="fine tyn" style="font-size:14px;margin-top:12px;text-align:center" id="doneP">All 14 pages of <b>Dhāraṇā 1: The Two Poles of the Breath</b> are now unlocked below, with direct download enabled.</p>
+    <p class="fine tyn" style="font-size:14px;margin-top:12px;text-align:center" id="doneP">All 14 pages of <b>Dhāraṇā 1: The Two Poles of the Breath</b> are now unlocked above, with direct download enabled.</p>
     <div class="row" style="margin-top:14px">
-     <button type="button" class="btn btn-maroon" id="jumpPdf">Read & download full PDF ↓</button>
+     <button type="button" class="btn btn-maroon" id="jumpPdf">Read & download full PDF ↑</button>
     </div>
     <div class="gift" aria-label="Your founding reader gift">
      <p class="gift-eyebrow">Your founding reader gift</p>
@@ -207,36 +266,6 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
      <button type="button" id="share" style="background:none;border:0;padding:8px 4px;font:500 14px Inter,sans-serif;color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer">Invite a fellow reader</button>
      <p class="fine" style="margin:2px 0 0">Founding readers can bring one person in with them.</p>
     </div>
-   </div>
-  </section>
-
-  <!-- Interactive PDF Preview & Unlock Reader -->
-  <section class="reader-sec" id="pdfReader" aria-label="Practice Guide PDF Preview">
-   <div class="reader-head">
-    <div class="reader-meta">
-     <p class="reader-eyebrow">Khair Premium Edition · Dhāraṇā 1 of 112</p>
-     <h3 class="reader-title">The Two Poles of the Breath</h3>
-     <p class="reader-sub" id="readerSub">Previewing pages 1–2 of 14 · Free signup unlocks full guide</p>
-    </div>
-    <div class="reader-bar">
-     <span class="status-pill" id="lockPill">
-      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <span id="lockPillTxt">Preview</span>
-     </span>
-     <a class="dl-btn locked" id="dlBtn" href="#stage" aria-label="Sign up to download PDF">
-      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-      <span id="dlTxt">Unlock PDF</span>
-     </a>
-    </div>
-   </div>
-
-   <div class="pdf-stage" id="pdfStage">
-    <div class="pdf-loading" id="pdfLoading">Loading pages 1–2 preview…</div>
-   </div>
-
-   <div class="reader-foot">
-    <span id="readerFootTxt">Showing 2 of 14 pages · 15-minute practice & 14-day tracker inside.</span>
-    <a href="#stage" id="readerFootLink">Sign up free →</a>
    </div>
   </section>
 
@@ -274,6 +303,8 @@ var CONFIG = {
   pdfUrl: "vbt-dharana-01.pdf",
   pdfFileName: "Khair_Books_VBT_Dharana_01.pdf",
   previewPages: 2,
+  // Bumping this key forces every browser to show the login screen again.
+  storageKey: "khair-joined-v2",
   // Google Apps Script web app URL. Empty = demo mode.
   endpoint: "https://script.google.com/macros/s/AKfycbxsvkMeepXXWCTElkqhiNt9VUtIvD2l0XQwRtxbb4aIBVIqySVgTMvpyQ_XMoYw3yoC/exec",
   showCountFrom: 25,
@@ -287,11 +318,14 @@ var QUOTES=[["Consciousness is the Self.", "Śiva Sūtra 1.1"], ["Wonder is the 
 function pickQuote(){var n=QUOTES.length,i,last=-1;try{var a=new Uint32Array(1);crypto.getRandomValues(a);i=a[0]%n}catch(e){i=Math.floor(Math.random()*n)}
  try{last=parseInt(localStorage.getItem("khair-lastq"),10)}catch(e){} if(i===last)i=(i+1)%n; try{localStorage.setItem("khair-lastq",i)}catch(e){} return QUOTES[i]}
 
-var t0=Date.now(), email="", unlocked=false, pdfDoc=null;
+var t0=Date.now(), email="", unlocked=false, pdfDoc=null, currentSlide=0, totalSlides=0, totalPages=14;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var src=(/[?&](?:src|utm_source)=([^&]+)/.exec(location.search)||[])[1]||"direct";
 try{src=decodeURIComponent(src).slice(0,40)}catch(e){}
-try{if(localStorage.getItem("khair-joined")==="1")unlocked=true}catch(e){}
+
+/* Clear legacy login flag so every browser resets cleanly to the login screen */
+try{localStorage.removeItem("khair-joined")}catch(e){}
+try{if(localStorage.getItem(CONFIG.storageKey)==="1")unlocked=true}catch(e){}
 
 /* theme */
 try{var mq=matchMedia("(prefers-color-scheme: dark)"),fw=function(e){var st="";try{st=localStorage.getItem("khair-theme")||""}catch(x){}
@@ -309,19 +343,19 @@ $("back").addEventListener("click",function(){show("s2");setTimeout(function(){$
 $("jumpPdf").addEventListener("click",function(){$("pdfReader").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
 $("readerFootLink").addEventListener("click",function(e){if(!unlocked){e.preventDefault();goToSignup()}});
 
-/* ---------- PDF.js Preview & Unlock Engine ---------- */
+/* ---------- Horizontal PDF.js Preview & Unlock Engine ---------- */
 function syncReaderChrome(total){
-  total = total || 14;
+  totalPages = total || totalPages || 14;
   var dl=$("dlBtn"),pill=$("lockPill"),pillTxt=$("lockPillTxt"),sub=$("readerSub"),ft=$("readerFootTxt"),fl=$("readerFootLink");
   if(unlocked){
     pill.innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg><span>Unlocked</span>';
     dl.classList.remove("locked");
     dl.href=CONFIG.pdfUrl;
     dl.setAttribute("download",CONFIG.pdfFileName);
-    dl.setAttribute("aria-label","Download full 14-page PDF");
+    dl.setAttribute("aria-label","Download full "+totalPages+"-page PDF");
     $("dlTxt").textContent="Download PDF";
-    sub.textContent="All "+total+" pages unlocked · Ready to read & export";
-    ft.textContent="Showing all "+total+" pages of Dhāraṇā 1.";
+    sub.textContent="All "+totalPages+" pages unlocked · Swipe left to right";
+    ft.textContent="Showing all "+totalPages+" pages of Dhāraṇā 1.";
     fl.textContent="Download PDF ↓";
     fl.href=CONFIG.pdfUrl;
     fl.setAttribute("download",CONFIG.pdfFileName);
@@ -332,8 +366,8 @@ function syncReaderChrome(total){
     dl.removeAttribute("download");
     dl.setAttribute("aria-label","Sign up to unlock and download PDF");
     $("dlTxt").textContent="Unlock PDF";
-    sub.textContent="Previewing pages 1–"+CONFIG.previewPages+" of "+total+" · Free signup unlocks full guide";
-    ft.textContent="Showing "+CONFIG.previewPages+" of "+total+" pages · 15-minute practice & 14-day tracker inside.";
+    sub.textContent="Previewing pages 1–"+CONFIG.previewPages+" of "+totalPages+" · Swipe left to right";
+    ft.textContent="Showing "+CONFIG.previewPages+" of "+totalPages+" pages · 15-minute practice & 14-day tracker inside.";
     fl.textContent="Sign up free →";
     fl.href="#stage";
     fl.removeAttribute("download");
@@ -343,10 +377,65 @@ $("dlBtn").addEventListener("click",function(e){
   if(!unlocked){e.preventDefault();goToSignup()}
 });
 
+function updateCarouselUI(){
+  var prev=$("prevBtn"),next=$("nextBtn"),counter=$("pageCounter"),bar=$("pdfProgress");
+  if(totalSlides<=0){
+    prev.disabled=true;next.disabled=true;
+    bar.style.width="0%";
+    return;
+  }
+  prev.disabled=currentSlide<=0;
+  next.disabled=currentSlide>=totalSlides-1;
+  var isLockSlide=!unlocked && currentSlide===totalSlides-1 && totalPages>CONFIG.previewPages;
+  if(isLockSlide){
+    counter.innerHTML="Pages "+(CONFIG.previewPages+1)+"–"+totalPages+" locked<span>Sign up free to continue</span>";
+    bar.style.width="100%";
+  }else{
+    counter.innerHTML="Page "+(currentSlide+1)+" of "+totalPages+"<span>Swipe or use arrows</span>";
+    bar.style.width=Math.min(100,Math.round(((currentSlide+1)/totalPages)*100))+"%";
+  }
+}
+
+function goToSlide(idx){
+  var track=$("pdfTrack");
+  var slides=track.querySelectorAll(".pdf-slide");
+  if(!slides.length)return;
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  currentSlide=idx;
+  var target=slides[idx];
+  track.scrollTo({left:target.offsetLeft - track.offsetLeft,behavior:reduce?"auto":"smooth"});
+  updateCarouselUI();
+}
+
+$("prevBtn").addEventListener("click",function(){goToSlide(currentSlide-1)});
+$("nextBtn").addEventListener("click",function(){goToSlide(currentSlide+1)});
+$("pdfReader").addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft"){e.preventDefault();goToSlide(currentSlide-1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();goToSlide(currentSlide+1)}
+});
+
+var scrollTimer=null;
+$("pdfTrack").addEventListener("scroll",function(){
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(function(){
+    var track=$("pdfTrack");
+    var slides=track.querySelectorAll(".pdf-slide");
+    if(!slides.length)return;
+    var best=0,bestDist=Infinity,mid=track.scrollLeft+track.clientWidth/2;
+    for(var i=0;i<slides.length;i++){
+      var sMid=(slides[i].offsetLeft-track.offsetLeft)+slides[i].offsetWidth/2;
+      var dist=Math.abs(sMid-mid);
+      if(dist<bestDist){bestDist=dist;best=i}
+    }
+    currentSlide=best;
+    updateCarouselUI();
+  },60);
+},{passive:true});
+
 async function renderPageInto(doc, num, container, labelText){
   var page=await doc.getPage(num);
   var base=page.getViewport({scale:1});
-  var w=Math.max(280,(container.clientWidth||520)-32);
+  var w=Math.max(260,(container.clientWidth||520));
   var dpr=Math.min(window.devicePixelRatio||1,2);
   var viewport=page.getViewport({scale:(w/base.width)*dpr});
   var card=document.createElement("div");
@@ -364,18 +453,24 @@ async function renderPageInto(doc, num, container, labelText){
 }
 
 async function renderPdfView(){
-  var stage=$("pdfStage");
+  var track=$("pdfTrack");
   if(!pdfDoc){return}
-  stage.innerHTML="";
-  var total=pdfDoc.numPages;
-  syncReaderChrome(total);
-  var limit=unlocked?total:Math.min(CONFIG.previewPages,total);
+  track.innerHTML="";
+  totalPages=pdfDoc.numPages;
+  syncReaderChrome(totalPages);
+  var limit=unlocked?totalPages:Math.min(CONFIG.previewPages,totalPages);
+  var slidesToShow=[];
   for(var i=1;i<=limit;i++){
-    await renderPageInto(pdfDoc,i,stage,i<=2?"Free Preview":"Full Guide");
+    var slide=document.createElement("div");
+    slide.className="pdf-slide";
+    track.appendChild(slide);
+    slidesToShow.push({num:i,el:slide});
   }
-  if(!unlocked && total>limit){
+  if(!unlocked && totalPages>limit){
+    var lockSlide=document.createElement("div");
+    lockSlide.className="pdf-slide";
     var lockWrap=document.createElement("div");
-    lockWrap.className="pdf-lock-wrap has-ghost";
+    lockWrap.className="pdf-lock-wrap";
     var ghost=document.createElement("div");
     ghost.className="pdf-lock-ghost";
     lockWrap.appendChild(ghost);
@@ -383,21 +478,31 @@ async function renderPdfView(){
     card.className="pdf-lock-card";
     card.innerHTML=
       '<div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
-      '<h3>'+(total-limit)+' more pages locked</h3>'+
+      '<h3>'+(totalPages-limit)+' more pages locked</h3>'+
       '<p>Continue to the Sanskrit verse, word-by-word guide, heart & dvādaśānta map, timed 15-minute session, troubleshooting, practice card, and 14-day tracker.</p>'+
-      '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+total+' pages — free</button>'+
+      '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+totalPages+' pages — free</button>'+
       '<p class="pdf-lock-note">No payment, no password. Also enables PDF download.</p>';
     lockWrap.appendChild(card);
-    stage.appendChild(lockWrap);
+    lockSlide.appendChild(lockWrap);
+    track.appendChild(lockSlide);
     $("unlockNowBtn").addEventListener("click",goToSignup);
     try{await renderPageInto(pdfDoc,limit+1,ghost,"Locked Preview")}catch(e){}
+  }
+  totalSlides=track.querySelectorAll(".pdf-slide").length;
+  currentSlide=0;
+  track.scrollLeft=0;
+  updateCarouselUI();
+  for(var j=0;j<slidesToShow.length;j++){
+    var item=slidesToShow[j];
+    await renderPageInto(pdfDoc,item.num,item.el,item.num<=2?"Free Preview":"Full Guide");
   }
 }
 
 function initPdf(){
   syncReaderChrome(14);
   if(typeof pdfjsLib==="undefined"){
-    $("pdfStage").innerHTML='<div class="pdf-error">PDF viewer could not load. Check your connection or try refreshing.</div>';
+    $("pdfTrack").innerHTML='<div class="pdf-error">PDF viewer could not load. Check your connection or try refreshing.</div>';
+    $("pdfNavRow").hidden=true;
     return;
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -405,7 +510,8 @@ function initPdf(){
     pdfDoc=doc;
     renderPdfView();
   }).catch(function(){
-    $("pdfStage").innerHTML='<div class="pdf-error">Upload <b>'+CONFIG.pdfUrl+'</b> to your GitHub repo root to display the live 14-page preview here.</div>';
+    $("pdfTrack").innerHTML='<div class="pdf-error">Upload <b>'+CONFIG.pdfUrl+'</b> to your GitHub repo root to display the live 14-page preview here.</div>';
+    $("pdfNavRow").hidden=true;
   });
 }
 
@@ -432,7 +538,7 @@ $("form").addEventListener("submit",function(ev){
 function done(v,demo){
   email=v;
   unlocked=true;
-  try{localStorage.setItem("khair-joined","1")}catch(e){}
+  try{localStorage.setItem(CONFIG.storageKey,"1")}catch(e){}
   var q;try{q=pickQuote()}catch(e){q=QUOTES[0]}$("qText").textContent="“"+q[0]+"”";$("qSrc").textContent=q[1];
   if(demo){var d=document.createElement("p");d.className="demo";d.textContent="Demo mode: no Google Sheet connected yet, so this email was only stored in this browser.";$("sd").appendChild(d)}
   try{show("sd")}catch(e){}
