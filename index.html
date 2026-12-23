@@ -86,11 +86,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 .book-viewport{position:relative;padding:24px 24px 14px;background:radial-gradient(620px 320px at 50% 0%,rgba(215,165,44,.08),transparent 70%),var(--tint);overflow:hidden}
 .book-scene{user-select:none;-webkit-user-select:none;cursor:grab;position:relative;width:100%;max-width:410px;margin:0 auto;perspective:1700px;touch-action:pan-y}
-.book-frame{position:relative;width:100%;border-radius:3px 10px 10px 3px}
+.book-frame{position:relative;width:100%;border-radius:3px 10px 10px 3px;--edge-w:10px;--edge-r:-8px;--edge-op:1}
 /* Tucked paper block peeking out behind the right edge of the cover */
-.book-frame::after{content:"";position:absolute;top:5px;bottom:5px;right:-10px;width:12px;z-index:0;border-radius:0 5px 5px 0;
+.book-frame::after{content:"";position:absolute;top:5px;bottom:5px;right:var(--edge-r);width:var(--edge-w);opacity:var(--edge-op);z-index:0;border-radius:0 5px 5px 0;
  background:repeating-linear-gradient(90deg,#F3EDE0 0,#F3EDE0 2px,#DDD3BC 2px,#DDD3BC 3px);
- box-shadow:2px 6px 14px -4px rgba(0,0,0,.38);pointer-events:none}
+ box-shadow:2px 6px 14px -4px rgba(0,0,0,.38);pointer-events:none;
+ transition:width .45s ease,right .45s ease,opacity .35s ease}
 :root[data-theme="dark"] .book-frame::after{
  background:repeating-linear-gradient(90deg,#CFC5AD 0,#CFC5AD 2px,#8E836D 2px,#8E836D 3px);
  box-shadow:2px 8px 18px -4px rgba(0,0,0,.78)}
@@ -156,8 +157,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .gift{margin:22px 0 0;padding:18px 18px 16px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--tint),transparent);text-align:left}
 .gift-eyebrow{margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
 .gift-title{margin:6px 0 12px;font:500 24px/1.2 Newsreader,serif}
-.gift-path{margin:0;padding-top:14px;border-top:1px solid var(--line);font:400 18px/1.55 Newsreader,Georgia,serif;color:var(--muted)}.gift-path b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
-.gift-path b{text-wrap:balance}
+.gift-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gift-list li{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px}
+.gift-list svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ty-gift{margin:18px 0 0;font-size:13.5px;font-weight:600;color:var(--gold-ink)}
 .proof{margin-top:22px;font-size:13.5px;color:var(--muted);text-align:center}
 .quote{margin:26px 0 0;padding:16px 18px;border-left:2px solid var(--gold);color:var(--muted);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px}
@@ -211,8 +213,8 @@ header{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32p
 .book-viewport{padding:34px 28px 30px;background:radial-gradient(75% 60% at 50% 42%,rgba(226,174,82,.22),transparent 72%),linear-gradient(180deg,#210C12,#150709)}
 .book-scene{max-width:390px}
 .book-sheet.is-cover{border-color:rgba(232,194,100,.55)}
-/* gilded page edges */
-.book-frame::after,:root[data-theme="dark"] .book-frame::after{right:-8px;width:10px;top:4px;bottom:4px;background:repeating-linear-gradient(90deg,#F2D88F 0,#C8992F 1px,#8A6417 2px,#E2BD62 3px);box-shadow:3px 8px 18px -4px rgba(0,0,0,.7)}
+/* gilded page edges (dynamic thickness controlled by --edge-w / --edge-r / --edge-op) */
+.book-frame::after,:root[data-theme="dark"] .book-frame::after{right:var(--edge-r);width:var(--edge-w);opacity:var(--edge-op);top:4px;bottom:4px;background:repeating-linear-gradient(90deg,#F2D88F 0,#C8992F 1px,#8A6417 2px,#E2BD62 3px);box-shadow:3px 8px 18px -4px rgba(0,0,0,.7)}
 .book-frame::before,:root[data-theme="dark"] .book-frame::before{bottom:-18px;height:34px;left:0;right:-14px;background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%)}
 .book-sheet.is-cover.is-active{box-shadow:0 26px 46px -18px rgba(0,0,0,.85)}
 .sheet-page{width:100%;height:100%}
@@ -350,7 +352,10 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
     <div class="gift" aria-label="Your founding reader gift">
      <p class="gift-eyebrow">Your founding reader gift</p>
      <p class="gift-title">1 month of Patron access, free</p>
-     <p class="gift-path"><b>All 112 techniques, as a systematic plan.</b> You will receive them step by step, so you can master each one.</p>
+     <ul class="gift-list">
+      <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed technique practice PDFs</b></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b> — may include an audio note or gift card</span></li>
+     </ul>
      <p class="fine" style="margin:12px 0 0">Your month starts the day Khair Books opens. No payment details needed.</p>
     </div>
     <div style="margin-top:18px;text-align:center">
@@ -363,7 +368,7 @@ h1{letter-spacing:-.018em;word-spacing:.04em}
   <ul class="perks" aria-label="What founding readers receive">
    <li><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Early entry on launch day</b><span>Pre-registered readers get into Khair Books before it opens to everyone. Just log in with the email you signed up with.</span></div></li>
    <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><div><b>A launch-day gift</b><span>Your first essay or audio note, free.</span></div></li>
-   <li class="perk-patron"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h7.5a2.5 2.5 0 0 1 0 5h-5a2.5 2.5 0 0 0 0 5H17"/></svg><div><b>1 month of Patron, free</b><span>Every audio file and special notes on Kashmir Shaivism, from launch day.</span></div></li>
+   <li class="perk-patron"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h7.5a2.5 2.5 0 0 1 0 5h-5a2.5 2.5 0 0 0 0 5H17"/></svg><div><b>1 month of Patron, free</b><span>2 detailed technique practice PDFs and a special gift (audio note or gift card), from launch day.</span></div></li>
   </ul>
 
   <p class="quote" id="quote" hidden></p>
@@ -447,7 +452,6 @@ function trimWhiteMargin(srcCanvas){
     while(right>w-1-maxX && isLight(right,midY)) right--;
     while(top<maxY && isLight(midX,top)) top++;
     while(bottom>h-1-maxY && isLight(midX,bottom)) bottom--;
-    /* Only crop if we detected a genuine white frame around the dark cover */
     if(left>4 || top>4 || right<w-5 || bottom<h-5){
       var cw=Math.max(100,right-left+1), ch=Math.max(100,bottom-top+1);
       var out=document.createElement("canvas");
@@ -492,6 +496,19 @@ function updateBookState(){
       if(i > currentSlide + 2){ el.classList.add("is-hidden-far"); }
     }
   }
+
+  /* Dynamically shrink/grow the gilded right-side page stack based on remaining pages */
+  var frame=$("bookFrame");
+  if(frame){
+    var denom=Math.max(1,totalPages-1);
+    var rem=unlocked ? Math.max(0,totalPages-1-currentSlide) : Math.max(0,totalPages-1-currentSlide);
+    var wPx=Math.round((rem/denom)*10);
+    if(currentSlide>=n-1 && unlocked) wPx=0;
+    frame.style.setProperty("--edge-w",wPx+"px");
+    frame.style.setProperty("--edge-r",(wPx>0 ? Math.min(2-wPx,-2) : 0)+"px");
+    frame.style.setProperty("--edge-op",wPx>0 ? "1" : "0");
+  }
+
   var prev=$("prevBtn"),next=$("nextBtn"),counter=$("pageCounter"),bar=$("pdfProgress");
   while(bar.children.length<totalPages)bar.appendChild(document.createElement("i"));
   for(var k=0;k<bar.children.length;k++)bar.children[k].classList.toggle("on",k<=currentSlide&&k<(unlocked?totalPages:CONFIG.previewPages));
@@ -499,7 +516,7 @@ function updateBookState(){
   var isLockSlide=!unlocked && currentSlide===n-1 && totalPages>CONFIG.previewPages;
   prev.disabled=currentSlide<=0;
   next.disabled=currentSlide>=n-1;
-  tapPrev.hidden=currentSlide<=0 || isLockSlide; /* never cover the unlock button */
+  tapPrev.hidden=currentSlide<=0 || isLockSlide;
   tapNext.hidden=isLockSlide || currentSlide>=n-1;
 
   var nextLabel=next.querySelector("span");
@@ -543,7 +560,6 @@ function drawTurn(p){
     if(x1>maxX)maxX=x1;
     px=nx;pz=nz;
   }
-  /* soft shadow cast on the page underneath */
   var sh=Math.sin(Math.PI*p);
   if(sh>.01){
     var sx=Math.max(t.left,maxX-6),g=x.createLinearGradient(sx,0,sx+W*.3,0);
@@ -563,12 +579,11 @@ function drawTurn(p){
     var dark=(1-Math.abs(c))*.3,light=Math.max(0,Math.sin(s.a*2))*.05;
     if(dark>.004){x.fillStyle="rgba(25,10,6,"+dark+")";x.fillRect(l,y,w,h)}
     if(light>.004){x.fillStyle="rgba(255,240,205,"+light+")";x.fillRect(l,y,w,h)}
-    if(s.i===N-1){x.fillStyle="rgba(215,165,44,.85)";x.fillRect(s.x1-.8,y,1.4,h)} /* gilt edge */
+    if(s.i===N-1){x.fillStyle="rgba(215,165,44,.85)";x.fillRect(s.x1-.8,y,1.4,h)}
   });
   x.globalAlpha=1;
 }
 
-/* keep the part of a polygon on one side of the fold line */
 function halfPlane(pts,m,n,sign){
   var out=[];
   for(var i=0;i<pts.length;i++){
@@ -599,11 +614,8 @@ function drawFold(p){
   var flat=halfPlane(page,m,n,-1),lifted=halfPlane(page,m,n,1);
   var soft=Math.sin(a),spread=Math.max(24,Math.min(len*.5,W*.55));
 
-  /* the part of the page still lying flat */
   if(flat.length>2){x.save();trace(x,flat);x.clip();x.drawImage(t.tex,0,0,W,H);x.restore()}
-  /* shadow the lifted page throws on the one beneath */
   if(lifted.length>2){trace(x,lifted);band(x,m,n,spread*.8,[[0,"rgba(20,8,4,"+(.34*soft+.05)+")"],[1,"rgba(20,8,4,0)"]])}
-  /* the underside of the page, mirrored across the fold */
   if(lifted.length>2){
     var flap=lifted.map(function(q){var d=(q[0]-m[0])*n[0]+(q[1]-m[1])*n[1];return [q[0]-2*d*n[0],q[1]-2*d*n[1]]});
     x.save();
@@ -612,16 +624,15 @@ function drawFold(p){
     x.clip();
     var k=2*(m[0]*n[0]+m[1]*n[1]),al=x.globalAlpha;
     x.save();x.transform(1-2*n[0]*n[0],-2*n[0]*n[1],-2*n[0]*n[1],1-2*n[1]*n[1],k*n[0],k*n[1]);
-    x.globalAlpha=al*.07;x.drawImage(t.tex,0,0,W,H);x.restore(); /* ink showing through */
+    x.globalAlpha=al*.07;x.drawImage(t.tex,0,0,W,H);x.restore();
     trace(x,flap);
     band(x,m,back,spread,[[0,"rgba(60,36,16,.24)"],[.16,"rgba(255,255,255,.55)"],[.45,"rgba(255,255,255,0)"],[1,"rgba(60,36,16,.13)"]]);
     x.restore();
-    trace(x,flap);x.strokeStyle="rgba(184,134,11,.65)";x.lineWidth=1;x.stroke(); /* gilt edge */
+    trace(x,flap);x.strokeStyle="rgba(184,134,11,.65)";x.lineWidth=1;x.stroke();
   }
   x.restore();x.globalAlpha=1;
 }
 
-/* dir 1 turns the current page away, dir -1 brings the previous one back */
 function startTurn(dir){
   var to=currentSlide+dir;
   if(reduce||to<0||to>=sheets.length)return false;
@@ -728,7 +739,7 @@ async function renderCanvasForPage(num, targetContainer, targetWidth, isCover){
   await page.render({canvasContext:cv.getContext("2d"),viewport:viewport}).promise;
   var finalCanvas=isCover ? trimWhiteMargin(cv) : cv;
   targetContainer.innerHTML="";
-  if(targetContainer.classList.contains("sheet-placeholder"))targetContainer.className="sheet-page"; /* drop the loading padding */
+  if(targetContainer.classList.contains("sheet-placeholder"))targetContainer.className="sheet-page";
   targetContainer.appendChild(finalCanvas);
   return finalCanvas;
 }
@@ -739,7 +750,7 @@ async function ensurePageRendered(num){
   if(!slot)return;
   renderedMap[num]=true;
   try{
-    var w=Math.max(430,$("bookStack").clientWidth); /* sharp at desktop size */
+    var w=Math.max(430,$("bookStack").clientWidth);
     await renderCanvasForPage(num,slot,w,num===1);
   }catch(e){
     renderedMap[num]=false;
@@ -765,7 +776,6 @@ async function renderPdfView(){
   totalPages=pdfDoc.numPages;
   syncReaderChrome(totalPages);
 
-  /* Match frame aspect ratio to the real PDF page */
   try{
     var p1=await pdfDoc.getPage(1);
     var v1=p1.getViewport({scale:1});
