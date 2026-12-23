@@ -74,23 +74,25 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .err:empty{min-height:4px;margin-top:4px}
 .fine{font-size:12px;color:var(--muted);margin:6px 4px 0;line-height:1.45;letter-spacing:.01em}
 
-/* Quiet single-line benefit strip replacing heavy text blocks */
+/* Quiet single-line benefit strip */
 .quiet-meta{margin:20px 0 0;padding:14px 4px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;list-style:none;font-size:12px;color:var(--muted);letter-spacing:.03em}
 .quiet-meta li{display:flex;align-items:center;gap:7px}
 .quiet-meta li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.8}
 :root.is-member .quiet-meta{display:none}
 
-/* ---------- Secondary Post-Signup Actions ---------- */
-.sd-actions{margin-top:16px;display:flex;gap:10px;align-items:stretch}
-.sd-btn{flex:1 1 0;min-width:0;min-height:42px;padding:0 12px;border-radius:999px;font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:.015em;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease}
-.sd-btn:active{transform:scale(.98)}
-.sd-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sd-btn-invite{border:1px solid rgba(184,134,11,.55);background:rgba(184,134,11,.09);color:var(--gold-ink)}
-.sd-btn-invite:hover{background:rgba(184,134,11,.16);border-color:var(--gold)}
-:root[data-theme="dark"] .sd-btn-invite{border-color:rgba(215,165,44,.52);background:rgba(215,165,44,.1)}
-:root[data-theme="dark"] .sd-btn-invite:hover{background:rgba(215,165,44,.18);border-color:var(--gold)}
-.sd-btn-switch{border:1px solid var(--line);background:transparent;color:var(--muted)}
-.sd-btn-switch:hover{border-color:var(--edge);color:var(--ink);background:var(--tint)}
+/* ---------- Refined Editorial Post-Signup Utility Area ---------- */
+.sd-utility{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.sd-invite-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:opacity .15s ease}
+.sd-invite-row:hover{opacity:.82}
+.sd-invite-left{display:flex;align-items:center;gap:10px;min-width:0}
+.sd-invite-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(184,134,11,.12);color:var(--gold-ink)}
+:root[data-theme="dark"] .sd-invite-ic{background:rgba(215,165,44,.14)}
+.sd-invite-ic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sd-invite-label{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.25}
+.sd-invite-action{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--gold-ink);white-space:nowrap;flex:none}
+.sd-switch-line{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+.sd-switch-link{background:none;border:0;padding:0;margin-left:3px;font:500 12px Inter,system-ui,sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:color .15s ease}
+.sd-switch-link:hover{color:var(--ink)}
 
 /* ---------- Physical Mini Practice Guide (Cover + Inner Pages) ---------- */
 .reader-sec{background:#1A090E;border:1px solid rgba(215,165,44,.3);border-radius:18px;color:#F7F0E2;overflow:hidden;box-shadow:0 34px 64px -38px rgba(30,6,12,.72);outline-offset:3px}
@@ -129,11 +131,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .book-stack{position:relative;z-index:1;width:100%;aspect-ratio:1 / 1.414;transform-style:preserve-3d;border-radius:3px 9px 9px 3px;transform:translateZ(0)}
 .book-sheet{position:absolute;inset:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;border-radius:3px 9px 9px 3px;overflow:hidden;
  background:#FAF6EE;border:1px solid rgba(40,30,15,.12);backface-visibility:hidden;transform:translateZ(0)}
-/* Cover sheet: full-bleed deep burgundy with subtle hardcover hinge groove */
 .book-sheet.is-cover{background:#2B0C13;border:1px solid rgba(232,194,100,.42)}
 .book-sheet.is-cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:18px;z-index:4;pointer-events:none;
  background:linear-gradient(90deg,rgba(0,0,0,.46) 0%,rgba(255,255,255,.07) 30%,rgba(0,0,0,.34) 48%,rgba(255,255,255,.06) 62%,transparent 100%)}
-/* Inner page sheet: soft binding shadow along the left spine + subtle right edge drop */
 .book-sheet.is-page::before{content:"";position:absolute;top:0;bottom:0;left:0;width:16px;z-index:4;pointer-events:none;
  background:linear-gradient(90deg,rgba(32,20,10,.18) 0%,rgba(32,20,10,.06) 45%,transparent 100%)}
 .book-sheet.is-ahead{transform:rotateY(0deg);pointer-events:none;opacity:1}
@@ -155,14 +155,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .book-tap-zone.left{left:0}.book-tap-zone.right{right:0}
 .book-tap-zone:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 
-.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px 14px;background:#150709}
-.nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;min-width:92px;padding:0 14px;border-radius:999px;border:1px solid rgba(215,165,44,.42);background:transparent;color:#F3DC9B;font:600 12.5px Inter,sans-serif;letter-spacing:.045em;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
-.nav-arrow:hover:not([disabled]){background:rgba(215,165,44,.14);border-color:#D7A52C}
+/* Restored signature pill navigation bar + segmented dash progress */
+.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px 14px;background:#150709}
+.nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:96px;padding:0 16px;border-radius:999px;border:1px solid rgba(215,165,44,.48);background:rgba(215,165,44,.08);color:#F3DC9B;font:600 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+.nav-arrow:hover:not([disabled]){background:rgba(215,165,44,.18);border-color:#D7A52C}
 .nav-arrow[disabled]{opacity:.28;cursor:not-allowed}
-.nav-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.page-counter{color:#F7F0E2;font:500 16.5px Newsreader,Georgia,serif;letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
-.pdf-progress{display:flex;gap:3px;height:auto;padding:0 18px 16px;background:#150709}
-.pdf-progress i{flex:1;height:2px;border-radius:2px;background:rgba(247,240,226,.16);transition:background .35s ease}
+.nav-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.page-counter{color:#F7F0E2;font:500 18px Newsreader,Georgia,serif;letter-spacing:.02em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pdf-progress{display:flex;gap:5px;height:auto;padding:0 18px 18px;background:#150709}
+.pdf-progress i{flex:1;height:2.5px;border-radius:2px;background:rgba(247,240,226,.16);transition:background .35s ease}
 .pdf-progress i.on{background:#D7A52C}
 
 .pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:rgba(247,240,226,.72)}
@@ -225,39 +226,38 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media (max-width:440px){
  .vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px;background:var(--paper)}
  .vin input{height:50px;padding:0 18px;text-align:left}.vin button{width:100%;height:44px;font-size:14.5px}
- .reader-head{padding:14px 16px 12px}.book-viewport{padding:22px 24px 18px 18px}.pdf-nav-row{padding:4px 14px 12px}
-}
-@media (max-width:360px){
- .sd-actions{flex-direction:column}
+ .reader-head{padding:14px 16px 12px}.book-viewport{padding:22px 24px 18px 18px}.pdf-nav-row{padding:6px 14px 12px}.pdf-progress{padding:0 14px 16px}
+ .nav-arrow{min-width:84px;height:40px;padding:0 12px;font-size:12.5px}
+ .page-counter{font-size:16.5px}
 }
 @media (min-width:600px){
  .ft-top{flex-direction:row;align-items:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---------- Desktop ---------- */
-@media (min-width:980px){
- .wrap{max-width:1180px;padding:28px 40px 48px}
- header{margin-bottom:48px;padding-bottom:20px}
+/* ---------- Desktop (860px+ for laptops, tablets & Desktop-site mode) ---------- */
+@media (min-width:860px){
+ .wrap{max-width:1200px;padding:30px 44px 52px}
+ header{margin-bottom:46px;padding-bottom:20px}
  .brand{font-size:16.5px}
  .brand img{width:34px;height:34px}
- main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(410px,43vw,540px));grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"intro reader" "stage reader" "meta reader" "quote reader" "proof reader";column-gap:clamp(44px,5vw,76px);align-items:start}
- .intro{grid-area:intro;margin-bottom:12px}
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,clamp(390px,43vw,520px));grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"intro reader" "stage reader" "meta reader" "quote reader" "proof reader";column-gap:clamp(36px,5vw,76px);align-items:start}
+ .intro{grid-area:intro;margin-bottom:14px}
  .stage{grid-area:stage;margin-top:8px;padding:28px 28px 24px}
  .quiet-meta{grid-area:meta;justify-content:flex-start}
  .quote{grid-area:quote}.proof{grid-area:proof;text-align:left}
  .reader-sec{grid-area:reader;margin:0;position:sticky;top:24px}
- h1{font-size:clamp(50px,5vw,66px);line-height:1.04;margin:18px 0 16px}
- .lede{font-size:17.5px}
+ h1{font-size:clamp(44px,4.8vw,64px);line-height:1.04;margin:16px 0 16px}
+ .lede{font-size:17.5px;max-width:28em}
  .reader-head{padding:20px 26px 16px}
  .book-viewport{padding:32px 38px 28px}
- .book-scene{max-width:clamp(300px,calc((100vh - 300px) * var(--ar,.707)),420px)}
- .pdf-nav-row{padding:4px 26px 14px}
+ .book-scene{max-width:clamp(290px,calc((100vh - 300px) * var(--ar,.707)),415px)}
+ .pdf-nav-row{padding:6px 26px 14px}
  .pdf-progress{padding:0 26px 20px}
  #jumpRow{display:none}
  .site-footer{margin-top:64px;padding-top:30px}
 }
-@media (min-width:980px) and (max-width:1199px){
+@media (min-width:860px) and (max-width:1120px){
  .vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px}
  .vin input{height:50px;padding:0 18px}.vin button{width:100%;height:44px}
 }
@@ -351,15 +351,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
      </ul>
      <p class="fine" style="margin:12px 0 0">Starts the day Khair Books opens. No payment details needed.</p>
     </div>
-    <div class="sd-actions">
-     <button type="button" class="sd-btn sd-btn-invite" id="share">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-      <span id="shareTxt">Invite a friend</span>
+    <div class="sd-utility">
+     <button type="button" class="sd-invite-row" id="share">
+      <span class="sd-invite-left">
+       <span class="sd-invite-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+       <span class="sd-invite-label">Invite a fellow reader</span>
+      </span>
+      <span class="sd-invite-action" id="shareTxt">Share →</span>
      </button>
-     <button type="button" class="sd-btn sd-btn-switch" id="switchEmail">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-      <span>Use different email</span>
-     </button>
+     <p class="sd-switch-line">Wrong address?<button type="button" class="sd-switch-link" id="switchEmail">Use a different email</button></p>
     </div>
    </div>
   </section>
@@ -940,7 +940,7 @@ document.addEventListener("keydown",function(e){if($("modal").hidden)return;if(e
 $("share").addEventListener("click",function(){
   var url=location.origin+location.pathname+"?src=friend";var txt=$("shareTxt");
   var msg="I’m pre-registered for Khair Books. Free 14-page Dhāraṇā 1 guide and a month of Patron at launch:";
-  var ok=function(){txt.textContent="Link copied";setTimeout(function(){txt.textContent="Invite a friend"},1800)};
+  var ok=function(){txt.textContent="Copied ✓";setTimeout(function(){txt.textContent="Share →"},1800)};
   if(navigator.share){navigator.share({title:"Khair Books",text:msg,url:url}).catch(function(){})}
   else if(navigator.clipboard){navigator.clipboard.writeText(msg+" "+url).then(ok,ok)}else ok();
 });
