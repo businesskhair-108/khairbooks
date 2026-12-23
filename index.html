@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .perks svg{width:19px;height:19px;flex:none;margin-top:2px;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .perks b{display:block;font-weight:600;line-height:1.35;margin-bottom:2px}.perks span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 
-/* ---------- Premium Horizontal PDF Viewer ---------- */
+/* ---------- 3D Mini Practice Guide Flipbook ---------- */
 .reader-sec{margin-top:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 24px 60px -38px rgba(0,0,0,.5)}
 .reader-head{padding:18px 20px;background:linear-gradient(155deg,#4B1520 0%,#2B0C13 100%);color:#FAF6EE;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(215,165,44,.4)}
 .reader-meta{min-width:0}
@@ -89,33 +89,72 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .status-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.1);color:#F3DC9B;border:1px solid rgba(215,165,44,.4)}
 .status-pill svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2}
 
-.pdf-viewport-wrap{position:relative;background:var(--tint)}
-.pdf-track{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:18px 16px 14px;gap:14px}
-.pdf-track::-webkit-scrollbar{display:none}
-.pdf-slide{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;min-width:0}
-.pdf-page{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF;box-shadow:0 16px 34px -20px rgba(0,0,0,.48)}
-.pdf-page canvas{display:block;width:100%;height:auto}
-.pdf-page-num{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
+.book-viewport{position:relative;padding:22px 22px 14px;background:radial-gradient(600px 320px at 50% 0%,rgba(215,165,44,.08),transparent 70%),var(--tint);overflow:hidden}
+.book-scene{position:relative;width:100%;max-width:440px;margin:0 auto;perspective:1600px;touch-action:pan-y}
+.book-frame{position:relative;width:100%;border-radius:4px 12px 12px 4px;background:#F4EFE4;
+ box-shadow:
+  4px 0 0 -1px #EDE7D8,
+  5px 0 0 -1px rgba(26,20,6,.18),
+  8px 0 0 -2px #E5DEC9,
+  9px 0 0 -2px rgba(26,20,6,.14),
+  12px 0 0 -3px #DBD2BA,
+  0 24px 44px -22px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .book-frame{background:#231F16;
+ box-shadow:
+  4px 0 0 -1px #3B3426,
+  5px 0 0 -1px rgba(0,0,0,.45),
+  8px 0 0 -2px #302A1E,
+  9px 0 0 -2px rgba(0,0,0,.42),
+  12px 0 0 -3px #252017,
+  0 26px 48px -20px rgba(0,0,0,.85)}
+.book-stack{position:relative;width:100%;aspect-ratio:1 / 1.414;transform-style:preserve-3d;border-radius:4px 12px 12px 4px}
+.book-sheet{position:absolute;inset:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;border-radius:4px 12px 12px 4px;overflow:hidden;background:#FFFFFF;border:1px solid var(--line);
+ transition:transform .68s cubic-bezier(.28,.04,.22,1),opacity .32s ease,box-shadow .68s ease;
+ will-change:transform,opacity;backface-visibility:hidden}
+/* Subtle spine crease on every page */
+.book-sheet::before{content:"";position:absolute;top:0;bottom:0;left:0;width:22px;z-index:4;pointer-events:none;
+ background:linear-gradient(90deg,rgba(26,18,8,.22) 0%,rgba(26,18,8,.08) 42%,transparent 100%)}
+/* Subtle turning shade */
+.book-sheet::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.28));
+ transition:opacity .45s ease}
+.book-sheet.is-ahead{transform:rotateY(0deg);pointer-events:none;opacity:1}
+.book-sheet.is-active{transform:rotateY(0deg);pointer-events:auto;opacity:1;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+.book-sheet.is-flipped{transform:rotateY(-168deg);opacity:0;pointer-events:none;box-shadow:-16px 10px 32px rgba(0,0,0,.35)}
+.book-sheet.is-flipped::after{opacity:1}
+.book-sheet.is-hidden-far{display:none}
 
-.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 16px 14px;background:var(--tint)}
+.sheet-inner{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#FFFFFF}
+.sheet-inner canvas{display:block;width:100%;height:100%;object-fit:contain;background:#FFFFFF}
+.sheet-tag{position:absolute;bottom:8px;right:10px;z-index:6;padding:3px 8px;border-radius:999px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FAF6EE;background:rgba(43,12,19,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+.sheet-placeholder{width:100%;height:100%;display:grid;place-items:center;font-size:13px;color:#6A655A;background:#FAF6EE;padding:18px;text-align:center}
+
+/* Subtle tap zones on the left/right edges for one-thumb flipping */
+.book-tap-zone{position:absolute;top:0;bottom:0;width:22%;z-index:8;background:none;border:0;padding:0;cursor:pointer}
+.book-tap-zone.left{left:0}
+.book-tap-zone.right{right:0}
+.book-tap-zone:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+
+.pdf-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 14px;background:var(--tint)}
 .nav-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
 .nav-arrow:hover:not([disabled]){border-color:var(--gold);background:var(--paper)}
 .nav-arrow[disabled]{opacity:.38;cursor:not-allowed}
 .nav-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .page-counter{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
-.page-counter span{display:block;font-size:10px;font-weight:500;letter-spacing:.1em;opacity:.8;margin-top:1px}
+.page-counter span{display:block;font-size:10px;font-weight:500;letter-spacing:.1em;opacity:.82;margin-top:1px}
 .pdf-progress{height:3px;width:100%;background:var(--line);overflow:hidden}
-.pdf-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width .25s ease}
+.pdf-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width .35s ease}
 
-.pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:var(--muted);width:100%}
-.pdf-error{padding:26px 20px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--edge);border-radius:12px;background:var(--card);width:100%}
-.pdf-lock-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(184,134,11,.5);background:var(--maroon-soft);min-height:360px;height:100%;display:flex;align-items:stretch}
-.pdf-lock-ghost{position:absolute;inset:0;filter:blur(7px) saturate(.9);opacity:.38;pointer-events:none;user-select:none;overflow:hidden;padding:12px}
-.pdf-lock-card{position:relative;z-index:2;width:100%;padding:32px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.84) 0%,rgba(43,12,19,.96) 100%);color:#FAF6EE}
+.pdf-loading{padding:44px 20px;text-align:center;font-size:14px;color:var(--muted)}
+.pdf-error{padding:26px 20px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--edge);border-radius:12px;background:var(--card)}
+.pdf-lock-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:var(--maroon-soft);display:flex;align-items:stretch}
+.pdf-lock-ghost{position:absolute;inset:0;filter:blur(7px) saturate(.9);opacity:.38;pointer-events:none;user-select:none;overflow:hidden}
+.pdf-lock-ghost canvas{width:100%;height:100%;object-fit:cover}
+.pdf-lock-card{position:relative;z-index:2;width:100%;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(75,21,32,.84) 0%,rgba(43,12,19,.96) 100%);color:#FAF6EE}
 .lock-ic{width:48px;height:48px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.14);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 14px}
 .lock-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:25px;line-height:1.2;color:#FAF6EE}
-.pdf-lock-card p{margin:0 auto 20px;max-width:28em;font-size:13.5px;line-height:1.55;color:rgba(250,246,238,.86)}
+.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;color:#FAF6EE}
+.pdf-lock-card p{margin:0 auto 20px;max-width:26em;font-size:13.5px;line-height:1.55;color:rgba(250,246,238,.86)}
 .pdf-lock-card .btn{min-height:48px;font-size:14.5px;padding:0 24px}
 .pdf-lock-note{margin:12px 0 0;font-size:11.5px;color:rgba(250,246,238,.66)}
 .reader-foot{padding:12px 18px;background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
@@ -154,8 +193,8 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.modal{background:rgba(26,20,6,.7)}.box{background:var(--card)}}
 @media (max-width:440px){.vault{border-radius:30px}.vin{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding:5px;border-radius:28px;background:var(--paper)}
  .vin input{height:54px;padding:0 18px;text-align:left}.vin button{width:100%;height:46px;font-size:15px}
- .reader-head{padding:16px}.pdf-track{padding:14px 12px 12px}.pdf-nav-row{padding:2px 12px 12px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick svg{stroke-dashoffset:0}}
+ .reader-head{padding:16px}.book-viewport{padding:18px 20px 10px 14px}.pdf-nav-row{padding:12px 12px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick svg{stroke-dashoffset:0}.book-sheet.is-flipped{transform:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -168,15 +207,15 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
  <main>
   <p class="eyebrow"><span class="pulse"></span>Founding reader list · Now open</p>
   <h1>You already read our books. <em>Now go deeper.</em></h1>
-  <p class="lede">Khair Books is our companion home for <b>audio notes, practice PDFs, and essays</b> on Kashmir Shaivism. Swipe through the first two pages of Dhāraṇā 1 below—free signup unlocks all 14 pages.</p>
+  <p class="lede">Khair Books is our companion home for <b>audio notes, practice PDFs, and essays</b> on Kashmir Shaivism. Flip through the first two pages of Dhāraṇā 1 below—free signup unlocks all 14 pages.</p>
 
-  <!-- Interactive Left-to-Right PDF Viewer (above login card) -->
+  <!-- 3D Mini Practice Guide Flipbook (above login card) -->
   <section class="reader-sec" id="pdfReader" aria-label="Practice Guide PDF Preview" tabindex="0">
    <div class="reader-head">
     <div class="reader-meta">
      <p class="reader-eyebrow">Khair Premium Edition · Dhāraṇā 1 of 112</p>
      <h3 class="reader-title">The Two Poles of the Breath</h3>
-     <p class="reader-sub" id="readerSub">Previewing pages 1–2 of 14 · Swipe left to right</p>
+     <p class="reader-sub" id="readerSub">Previewing pages 1–2 of 14 · Flip pages like a booklet</p>
     </div>
     <div class="reader-bar">
      <span class="status-pill" id="lockPill">
@@ -190,23 +229,30 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}foote
     </div>
    </div>
 
-   <div class="pdf-viewport-wrap">
-    <div class="pdf-track" id="pdfTrack" role="region" aria-label="PDF pages carousel">
-     <div class="pdf-loading" id="pdfLoading">Loading pages 1–2 preview…</div>
+   <div class="book-viewport">
+    <div class="book-scene" id="bookScene">
+     <div class="book-frame" id="bookFrame">
+      <div class="book-stack" id="bookStack">
+       <div class="pdf-loading" id="pdfLoading">Opening mini practice guide…</div>
+      </div>
+      <button type="button" class="book-tap-zone left" id="tapPrev" aria-label="Flip to previous page" hidden></button>
+      <button type="button" class="book-tap-zone right" id="tapNext" aria-label="Flip to next page" hidden></button>
+     </div>
     </div>
-    <div class="pdf-nav-row" id="pdfNavRow">
-     <button type="button" class="nav-arrow" id="prevBtn" aria-label="Previous page" disabled>
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-      <span>Prev</span>
-     </button>
-     <div class="page-counter" id="pageCounter">Page 1 of 14<span>Swipe or use arrows</span></div>
-     <button type="button" class="nav-arrow" id="nextBtn" aria-label="Next page">
-      <span>Next</span>
-      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-     </button>
-    </div>
-    <div class="pdf-progress"><i id="pdfProgress"></i></div>
    </div>
+
+   <div class="pdf-nav-row" id="pdfNavRow">
+    <button type="button" class="nav-arrow" id="prevBtn" aria-label="Previous page" disabled>
+     <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+     <span>Prev</span>
+    </button>
+    <div class="page-counter" id="pageCounter">Page 1 of 14<span>Swipe or tap edges</span></div>
+    <button type="button" class="nav-arrow" id="nextBtn" aria-label="Next page">
+     <span>Next</span>
+     <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+   </div>
+   <div class="pdf-progress"><i id="pdfProgress"></i></div>
 
    <div class="reader-foot">
     <span id="readerFootTxt">Showing 2 of 14 pages · 15-minute practice & 14-day tracker inside.</span>
@@ -318,7 +364,8 @@ var QUOTES=[["Consciousness is the Self.", "Śiva Sūtra 1.1"], ["Wonder is the 
 function pickQuote(){var n=QUOTES.length,i,last=-1;try{var a=new Uint32Array(1);crypto.getRandomValues(a);i=a[0]%n}catch(e){i=Math.floor(Math.random()*n)}
  try{last=parseInt(localStorage.getItem("khair-lastq"),10)}catch(e){} if(i===last)i=(i+1)%n; try{localStorage.setItem("khair-lastq",i)}catch(e){} return QUOTES[i]}
 
-var t0=Date.now(), email="", unlocked=false, pdfDoc=null, currentSlide=0, totalSlides=0, totalPages=14;
+var t0=Date.now(), email="", unlocked=false, pdfDoc=null;
+var sheets=[], renderedMap={}, currentSlide=0, totalSlides=0, totalPages=14;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var src=(/[?&](?:src|utm_source)=([^&]+)/.exec(location.search)||[])[1]||"direct";
 try{src=decodeURIComponent(src).slice(0,40)}catch(e){}
@@ -343,7 +390,7 @@ $("back").addEventListener("click",function(){show("s2");setTimeout(function(){$
 $("jumpPdf").addEventListener("click",function(){$("pdfReader").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
 $("readerFootLink").addEventListener("click",function(e){if(!unlocked){e.preventDefault();goToSignup()}});
 
-/* ---------- Horizontal PDF.js Preview & Unlock Engine ---------- */
+/* ---------- 3D Mini Practice Guide Flipbook Engine ---------- */
 function syncReaderChrome(total){
   totalPages = total || totalPages || 14;
   var dl=$("dlBtn"),pill=$("lockPill"),pillTxt=$("lockPillTxt"),sub=$("readerSub"),ft=$("readerFootTxt"),fl=$("readerFootLink");
@@ -354,19 +401,19 @@ function syncReaderChrome(total){
     dl.setAttribute("download",CONFIG.pdfFileName);
     dl.setAttribute("aria-label","Download full "+totalPages+"-page PDF");
     $("dlTxt").textContent="Download PDF";
-    sub.textContent="All "+totalPages+" pages unlocked · Swipe left to right";
+    sub.textContent="All "+totalPages+" pages unlocked · Flip pages like a booklet";
     ft.textContent="Showing all "+totalPages+" pages of Dhāraṇā 1.";
     fl.textContent="Download PDF ↓";
     fl.href=CONFIG.pdfUrl;
     fl.setAttribute("download",CONFIG.pdfFileName);
   }else{
-    pillTxt.textContent="Preview";
+    if(pillTxt)pillTxt.textContent="Preview";
     dl.classList.add("locked");
     dl.href="#stage";
     dl.removeAttribute("download");
     dl.setAttribute("aria-label","Sign up to unlock and download PDF");
     $("dlTxt").textContent="Unlock PDF";
-    sub.textContent="Previewing pages 1–"+CONFIG.previewPages+" of "+totalPages+" · Swipe left to right";
+    sub.textContent="Previewing pages 1–"+CONFIG.previewPages+" of "+totalPages+" · Flip pages like a booklet";
     ft.textContent="Showing "+CONFIG.previewPages+" of "+totalPages+" pages · 15-minute practice & 14-day tracker inside.";
     fl.textContent="Sign up free →";
     fl.href="#stage";
@@ -377,131 +424,178 @@ $("dlBtn").addEventListener("click",function(e){
   if(!unlocked){e.preventDefault();goToSignup()}
 });
 
-function updateCarouselUI(){
-  var prev=$("prevBtn"),next=$("nextBtn"),counter=$("pageCounter"),bar=$("pdfProgress");
-  if(totalSlides<=0){
-    prev.disabled=true;next.disabled=true;
-    bar.style.width="0%";
-    return;
+function updateBookState(){
+  var n=sheets.length;
+  for(var i=0;i<n;i++){
+    var el=sheets[i];
+    el.classList.remove("is-flipped","is-active","is-ahead","is-hidden-far");
+    el.style.zIndex=String(n - i + 10);
+    if(i < currentSlide){
+      el.classList.add("is-flipped");
+      if(i < currentSlide - 1){ el.classList.add("is-hidden-far"); }
+      el.style.zIndex=String(30 + i);
+    }else if(i === currentSlide){
+      el.classList.add("is-active");
+      el.style.zIndex=String(25);
+    }else{
+      el.classList.add("is-ahead");
+      if(i > currentSlide + 2){ el.classList.add("is-hidden-far"); }
+    }
   }
+  var prev=$("prevBtn"),next=$("nextBtn"),counter=$("pageCounter"),bar=$("pdfProgress");
+  var tapPrev=$("tapPrev"),tapNext=$("tapNext");
+  var isLockSlide=!unlocked && currentSlide===n-1 && totalPages>CONFIG.previewPages;
   prev.disabled=currentSlide<=0;
-  next.disabled=currentSlide>=totalSlides-1;
-  var isLockSlide=!unlocked && currentSlide===totalSlides-1 && totalPages>CONFIG.previewPages;
+  next.disabled=currentSlide>=n-1;
+  tapPrev.hidden=currentSlide<=0;
+  tapNext.hidden=isLockSlide || currentSlide>=n-1;
   if(isLockSlide){
-    counter.innerHTML="Pages "+(CONFIG.previewPages+1)+"–"+totalPages+" locked<span>Sign up free to continue</span>";
+    counter.innerHTML="Pages "+(CONFIG.previewPages+1)+"–"+totalPages+" locked<span>Sign up free to keep flipping</span>";
     bar.style.width="100%";
   }else{
-    counter.innerHTML="Page "+(currentSlide+1)+" of "+totalPages+"<span>Swipe or use arrows</span>";
+    counter.innerHTML="Page "+(currentSlide+1)+" of "+totalPages+"<span>Swipe or tap page edges</span>";
     bar.style.width=Math.min(100,Math.round(((currentSlide+1)/totalPages)*100))+"%";
   }
 }
 
-function goToSlide(idx){
-  var track=$("pdfTrack");
-  var slides=track.querySelectorAll(".pdf-slide");
-  if(!slides.length)return;
-  idx=Math.max(0,Math.min(slides.length-1,idx));
+function flipTo(idx){
+  if(!sheets.length)return;
+  idx=Math.max(0,Math.min(sheets.length-1,idx));
+  if(idx===currentSlide)return;
   currentSlide=idx;
-  var target=slides[idx];
-  track.scrollTo({left:target.offsetLeft - track.offsetLeft,behavior:reduce?"auto":"smooth"});
-  updateCarouselUI();
+  updateBookState();
+  ensureNearbyRendered(idx);
 }
 
-$("prevBtn").addEventListener("click",function(){goToSlide(currentSlide-1)});
-$("nextBtn").addEventListener("click",function(){goToSlide(currentSlide+1)});
+$("prevBtn").addEventListener("click",function(){flipTo(currentSlide-1)});
+$("nextBtn").addEventListener("click",function(){flipTo(currentSlide+1)});
+$("tapPrev").addEventListener("click",function(){flipTo(currentSlide-1)});
+$("tapNext").addEventListener("click",function(){flipTo(currentSlide+1)});
 $("pdfReader").addEventListener("keydown",function(e){
-  if(e.key==="ArrowLeft"){e.preventDefault();goToSlide(currentSlide-1)}
-  else if(e.key==="ArrowRight"){e.preventDefault();goToSlide(currentSlide+1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();flipTo(currentSlide-1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();flipTo(currentSlide+1)}
 });
 
-var scrollTimer=null;
-$("pdfTrack").addEventListener("scroll",function(){
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(function(){
-    var track=$("pdfTrack");
-    var slides=track.querySelectorAll(".pdf-slide");
-    if(!slides.length)return;
-    var best=0,bestDist=Infinity,mid=track.scrollLeft+track.clientWidth/2;
-    for(var i=0;i<slides.length;i++){
-      var sMid=(slides[i].offsetLeft-track.offsetLeft)+slides[i].offsetWidth/2;
-      var dist=Math.abs(sMid-mid);
-      if(dist<bestDist){bestDist=dist;best=i}
-    }
-    currentSlide=best;
-    updateCarouselUI();
-  },60);
+/* Touch swipe left/right to flip pages */
+var touchStartX=0,touchStartY=0,touching=false;
+$("bookScene").addEventListener("touchstart",function(e){
+  if(e.touches.length!==1)return;
+  touchStartX=e.touches[0].clientX;
+  touchStartY=e.touches[0].clientY;
+  touching=true;
+},{passive:true});
+$("bookScene").addEventListener("touchend",function(e){
+  if(!touching||!e.changedTouches.length)return;
+  touching=false;
+  var dx=e.changedTouches[0].clientX - touchStartX;
+  var dy=e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.25){
+    if(dx<0)flipTo(currentSlide+1);
+    else flipTo(currentSlide-1);
+  }
 },{passive:true});
 
-async function renderPageInto(doc, num, container, labelText){
-  var page=await doc.getPage(num);
+async function renderCanvasForPage(num, targetContainer, targetWidth){
+  var page=await pdfDoc.getPage(num);
   var base=page.getViewport({scale:1});
-  var w=Math.max(260,(container.clientWidth||520));
+  var w=Math.max(260,targetWidth||440);
   var dpr=Math.min(window.devicePixelRatio||1,2);
   var viewport=page.getViewport({scale:(w/base.width)*dpr});
-  var card=document.createElement("div");
-  card.className="pdf-page";
   var cv=document.createElement("canvas");
   cv.width=Math.floor(viewport.width);
   cv.height=Math.floor(viewport.height);
-  card.appendChild(cv);
-  var foot=document.createElement("div");
-  foot.className="pdf-page-num";
-  foot.innerHTML="<span>"+(labelText||"Khair Premium Edition")+"</span><span>Page "+num+" of "+doc.numPages+"</span>";
-  card.appendChild(foot);
-  container.appendChild(card);
+  targetContainer.innerHTML="";
+  targetContainer.appendChild(cv);
   await page.render({canvasContext:cv.getContext("2d"),viewport:viewport}).promise;
 }
 
+async function ensurePageRendered(num){
+  if(!pdfDoc || renderedMap[num])return;
+  var slot=document.getElementById("pageSlot-"+num);
+  if(!slot)return;
+  renderedMap[num]=true;
+  try{
+    var w=$("bookStack").clientWidth||440;
+    await renderCanvasForPage(num,slot,w);
+  }catch(e){
+    renderedMap[num]=false;
+    slot.innerHTML='<div class="sheet-placeholder">Page '+num+' could not load.</div>';
+  }
+}
+
+function ensureNearbyRendered(idx){
+  var limit=unlocked?totalPages:Math.min(CONFIG.previewPages,totalPages);
+  for(var d=-1;d<=2;d++){
+    var p=(idx+1)+d;
+    if(p>=1 && p<=limit){ensurePageRendered(p)}
+  }
+}
+
 async function renderPdfView(){
-  var track=$("pdfTrack");
-  if(!pdfDoc){return}
-  track.innerHTML="";
+  var stack=$("bookStack");
+  if(!pdfDoc)return;
+  stack.innerHTML="";
+  sheets=[];
+  renderedMap={};
   totalPages=pdfDoc.numPages;
   syncReaderChrome(totalPages);
+
+  /* Match frame aspect ratio to the real PDF page */
+  try{
+    var p1=await pdfDoc.getPage(1);
+    var v1=p1.getViewport({scale:1});
+    if(v1.width && v1.height){
+      stack.style.aspectRatio=v1.width+" / "+v1.height;
+    }
+  }catch(e){}
+
   var limit=unlocked?totalPages:Math.min(CONFIG.previewPages,totalPages);
-  var slidesToShow=[];
   for(var i=1;i<=limit;i++){
-    var slide=document.createElement("div");
-    slide.className="pdf-slide";
-    track.appendChild(slide);
-    slidesToShow.push({num:i,el:slide});
+    var sheet=document.createElement("div");
+    sheet.className="book-sheet";
+    sheet.innerHTML=
+      '<div class="sheet-inner">'+
+        '<div id="pageSlot-'+i+'" class="sheet-placeholder">Loading page '+i+'…</div>'+
+        '<span class="sheet-tag">'+(i<=2?"Preview":"Guide")+' · '+i+'/'+totalPages+'</span>'+
+      '</div>';
+    stack.appendChild(sheet);
+    sheets.push(sheet);
   }
+
   if(!unlocked && totalPages>limit){
-    var lockSlide=document.createElement("div");
-    lockSlide.className="pdf-slide";
-    var lockWrap=document.createElement("div");
-    lockWrap.className="pdf-lock-wrap";
-    var ghost=document.createElement("div");
-    ghost.className="pdf-lock-ghost";
-    lockWrap.appendChild(ghost);
-    var card=document.createElement("div");
-    card.className="pdf-lock-card";
-    card.innerHTML=
-      '<div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
-      '<h3>'+(totalPages-limit)+' more pages locked</h3>'+
-      '<p>Continue to the Sanskrit verse, word-by-word guide, heart & dvādaśānta map, timed 15-minute session, troubleshooting, practice card, and 14-day tracker.</p>'+
-      '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+totalPages+' pages — free</button>'+
-      '<p class="pdf-lock-note">No payment, no password. Also enables PDF download.</p>';
-    lockWrap.appendChild(card);
-    lockSlide.appendChild(lockWrap);
-    track.appendChild(lockSlide);
+    var lockSheet=document.createElement("div");
+    lockSheet.className="book-sheet";
+    lockSheet.innerHTML=
+      '<div class="pdf-lock-wrap">'+
+        '<div class="pdf-lock-ghost" id="ghostSlot"></div>'+
+        '<div class="pdf-lock-card">'+
+          '<div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
+          '<h3>'+(totalPages-limit)+' more pages locked</h3>'+
+          '<p>Continue flipping to the Sanskrit verse, word-by-word guide, heart & dvādaśānta map, timed 15-minute session, troubleshooting, practice card, and 14-day tracker.</p>'+
+          '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+totalPages+' pages — free</button>'+
+          '<p class="pdf-lock-note">No payment, no password. Also enables PDF download.</p>'+
+        '</div>'+
+      '</div>';
+    stack.appendChild(lockSheet);
+    sheets.push(lockSheet);
     $("unlockNowBtn").addEventListener("click",goToSignup);
-    try{await renderPageInto(pdfDoc,limit+1,ghost,"Locked Preview")}catch(e){}
+    try{
+      var ghostEl=$("ghostSlot");
+      if(ghostEl)await renderCanvasForPage(limit+1,ghostEl,$("bookStack").clientWidth||440);
+    }catch(e){}
   }
-  totalSlides=track.querySelectorAll(".pdf-slide").length;
+
+  totalSlides=sheets.length;
   currentSlide=0;
-  track.scrollLeft=0;
-  updateCarouselUI();
-  for(var j=0;j<slidesToShow.length;j++){
-    var item=slidesToShow[j];
-    await renderPageInto(pdfDoc,item.num,item.el,item.num<=2?"Free Preview":"Full Guide");
-  }
+  updateBookState();
+  await ensurePageRendered(1);
+  ensureNearbyRendered(0);
 }
 
 function initPdf(){
   syncReaderChrome(14);
   if(typeof pdfjsLib==="undefined"){
-    $("pdfTrack").innerHTML='<div class="pdf-error">PDF viewer could not load. Check your connection or try refreshing.</div>';
+    $("bookStack").innerHTML='<div class="pdf-error">PDF viewer could not load. Check your connection or try refreshing.</div>';
     $("pdfNavRow").hidden=true;
     return;
   }
@@ -510,7 +604,7 @@ function initPdf(){
     pdfDoc=doc;
     renderPdfView();
   }).catch(function(){
-    $("pdfTrack").innerHTML='<div class="pdf-error">Upload <b>'+CONFIG.pdfUrl+'</b> to your GitHub repo root to display the live 14-page preview here.</div>';
+    $("bookStack").innerHTML='<div class="pdf-error">Upload <b>'+CONFIG.pdfUrl+'</b> to your GitHub repo root to display the live 14-page mini practice guide here.</div>';
     $("pdfNavRow").hidden=true;
   });
 }
