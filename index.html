@@ -158,7 +158,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .book-sheet.is-active{transform:rotateY(0deg);pointer-events:auto;opacity:1}
 .book-sheet.is-flipped{visibility:hidden;pointer-events:none}
 .book-sheet.is-hidden-far{display:none}
-.book-sheet.is-lock{background:#1A070C;border-color:rgba(215,165,44,.34)}
 .turn-layer{position:absolute;z-index:6;pointer-events:none;will-change:transform;transform:translateZ(0)}
 
 .sheet-inner{position:relative;width:100%;height:100%;display:flex;background:#FAF6EE}
@@ -201,26 +200,66 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .pdf-loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:16px;border-radius:3px 7px 7px 3px;border:1px solid rgba(232,194,100,.4);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,240,226,.68);
  background:radial-gradient(80% 60% at 50% 30%,#4A1624,#2B0C13)}
 .pdf-error{position:absolute;inset:0;display:grid;place-items:center;padding:26px 22px;text-align:center;font-size:13.5px;line-height:1.55;color:#4A463D;border:1px dashed var(--edge);border-radius:3px 7px 7px 3px;background:#FAF6EE}
-.pdf-lock-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:var(--maroon-soft);display:flex;align-items:stretch}
-.pdf-lock-ghost{position:absolute;inset:0;filter:blur(7px) saturate(.9);opacity:.34;pointer-events:none;user-select:none;overflow:hidden}
-.pdf-lock-ghost canvas{width:100%;height:100%;object-fit:cover}
-.pdf-lock-card{position:relative;z-index:2;width:100%;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(78,22,34,.9),rgba(24,6,11,.98));color:#FAF6EE}
-.pdf-lock-card::before{content:"";position:absolute;inset:12px 12px 12px 30px;border:1px solid rgba(215,165,44,.36);border-radius:3px;pointer-events:none}
-.pdf-lock-card::after{content:"";position:absolute;inset:16px 16px 16px 34px;border:1px solid rgba(215,165,44,.12);border-radius:2px;pointer-events:none}
-.lock-ic{width:48px;height:48px;border-radius:50%;border:1.5px solid #D7A52C;background:rgba(215,165,44,.12);color:#F3DC9B;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 0 0 6px rgba(215,165,44,.07),0 0 26px rgba(215,165,44,.22)}
-.lock-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(20px,6.4vw,25px);line-height:1.18;color:#FAF6EE}
-.pdf-lock-card p{margin:0 auto 18px;max-width:22em;font-size:13px;line-height:1.55;color:rgba(250,246,238,.86)}
-.pdf-lock-card .btn{min-height:46px;font-size:14px;padding:0 22px}
-.pdf-lock-note{margin:12px 0 0;font-size:11px;letter-spacing:.06em;color:rgba(250,246,238,.6)}
 
-.gift{margin:20px 0 0;padding:18px 18px 16px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--tint),transparent);text-align:left}
-.gift-eyebrow{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+/* ---------- Locked final page: the preview fades into a velvet panel ---------- */
+.book-sheet.is-lock{background:#FAF6EE}
+.pdf-lock-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:#FAF6EE}
+.pdf-lock-ghost{position:absolute;inset:0;filter:blur(3.5px) saturate(.9);opacity:.92;pointer-events:none;user-select:none;overflow:hidden;transform:scale(1.03)}
+.pdf-lock-ghost canvas{display:block;width:100%;height:100%;object-fit:cover}
+.pdf-lock-card{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:92px 24px 24px 34px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#FAF6EE;
+ background:linear-gradient(180deg,rgba(30,9,15,0) 0,rgba(30,9,15,.5) 38px,rgba(30,9,15,.93) 84px,#1A070B 130px,#180609 100%)}
+.pdf-lock-card::before{content:"";position:absolute;left:34px;right:24px;top:62px;height:1px;background:linear-gradient(90deg,rgba(215,165,44,0),rgba(215,165,44,.55),rgba(215,165,44,0))}
+.lock-ic{position:absolute;top:40px;left:calc(50% + 5px);margin-left:-23px;width:46px;height:46px;border-radius:50%;border:1.5px solid #D7A52C;background:#2B0C13;color:#F3DC9B;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(34,10,16,.9),0 0 26px rgba(215,165,44,.3)}
+.lock-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lock-eyebrow{margin:0 0 6px;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#E6C267}
+.pdf-lock-card h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(21px,6.2vw,26px);line-height:1.15;color:#FAF6EE}
+.pdf-lock-card p.lock-copy{margin:0 auto 16px;max-width:21em;font-size:13px;line-height:1.55;color:rgba(250,246,238,.82)}
+.pdf-lock-card .btn{min-height:46px;font-size:14px;padding:0 24px;width:100%;max-width:280px}
+.pdf-lock-note{margin:11px 0 0;font-size:11px;letter-spacing:.07em;color:rgba(250,246,238,.55)}
+
+/* ---------- Signup polish ---------- */
+.vault.bad{background:rgba(155,28,46,.75);box-shadow:0 0 0 5px rgba(155,28,46,.12)}
+.sugg{margin:8px 6px 0;font-size:13px;color:var(--muted)}
+.sugg button{background:none;border:0;padding:0;font:600 13px Inter,system-ui,sans-serif;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- After registration: pass-style card ---------- */
+.sd-badge{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink)}
+.sd-badge i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#EBC766,#CF9F27);color:#1A1A1A}
+.sd-badge svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sd-h{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;line-height:1.15;margin:12px 0 0;text-wrap:balance}
+.sd-email{display:inline-block;max-width:100%;margin:12px 0 0;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--tint);font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.sd-lede{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.gift{margin:18px 0 0;padding:18px 16px 16px;border:1px solid rgba(184,134,11,.55);border-radius:16px;background:linear-gradient(160deg,var(--tint),transparent);text-align:left;position:relative}
+.gift-eyebrow{margin:0;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
 .gift-title{margin:6px 0 12px;font:500 23px/1.2 Newsreader,serif;letter-spacing:.004em}
 .gift-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gift-list li{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;line-height:1.4}
-.gift-list svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ty-gift{margin:18px 0 0;font-size:13.5px;font-weight:600;color:var(--gold-ink)}
+.gift-list li{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;line-height:1.4;text-align:left}
+.gift-list svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gift-list b{display:block;font-weight:600}
+.gift-list small{display:block;margin-top:1px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.steps{list-style:none;counter-reset:st;margin:20px 0 0;padding:0}
+.steps li{position:relative;counter-increment:st;padding:0 0 15px 40px;font-size:13px;line-height:1.45;color:var(--muted)}
+.steps li b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:1px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:600 12px Inter,sans-serif;color:var(--gold-ink);background:var(--card)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:3px;width:1px;background:var(--line)}
+.steps li.done::before{content:"✓";background:linear-gradient(180deg,#EBC766,#CF9F27);border-color:transparent;color:#1A1A1A}
+.steps li:last-child{padding-bottom:0}
+
+/* ---------- Welcome card (modal) ---------- */
+.m-check{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold-ink);background:rgba(184,134,11,.10);box-shadow:0 0 0 6px rgba(184,134,11,.08)}
+.m-check svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.box .thanks{font-size:clamp(38px,11vw,48px);margin:6px 0 10px}
+.m-lead{margin:0 0 12px;font-size:15px;line-height:1.45}
+.m-lead b{color:var(--gold-ink);font-weight:600}
+.box .gift-list{text-align:left}
+.m-note{margin:16px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.m-note b{color:var(--ink);font-weight:600}
+.box .kq{margin-top:16px;padding-top:14px;border-top:1px solid rgba(184,134,11,.25)}
+.box .kq p{font-size:16px}
+.box .kq footer{margin-top:8px;font-size:10px}
+@media (prefers-reduced-motion:reduce){.m-check svg{stroke-dashoffset:0}}
+
 .proof{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
 .quote{margin:20px 0 0;padding:14px 16px;border-left:2px solid var(--gold);color:var(--muted);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px}
 .quote small{display:block;font:500 11.5px Inter,sans-serif;font-style:normal;margin-top:6px;letter-spacing:.04em}
@@ -363,31 +402,38 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <p class="fine" style="margin:0;font-size:13.5px">Plus your founding reader spot &amp; 1 free month of Patron at launch.</p>
     <form id="form" novalidate>
      <div class="vault" id="vault"><div class="vin">
-      <input id="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="go" placeholder="you@example.com" aria-label="Your email address" aria-describedby="err" />
+      <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="you@example.com" aria-label="Your email address" aria-describedby="err" aria-invalid="false" maxlength="254" />
       <button type="submit" id="go">Unlock guide</button>
      </div></div>
      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
      <p class="err" id="err" role="alert"></p>
+     <p class="sugg" id="sugg" hidden>Did you mean <button type="button" id="suggBtn"></button>?</p>
      <p class="fine">No password, no payment. Never sold or shared.</p>
     </form>
    </div>
 
    <!-- done -->
    <div id="sd" hidden>
-    <h2 style="margin:0 0 4px">You’re pre-registered.</h2>
-    <p class="fine" style="font-size:13.5px;margin-top:8px;text-align:center" id="doneP">All 14 pages of <b>Dhāraṇā 1</b> are unlocked above to read and download.</p>
+    <p class="sd-badge"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pre-registered</p>
+    <h2 class="sd-h">You’re on the list for Khair Books.</h2>
+    <p class="sd-email" id="sdEmail" hidden></p>
+    <p class="sd-lede" id="doneP">All 14 pages of <b>Dhāraṇā 1</b> are unlocked above to read and download.</p>
     <div class="row" id="jumpRow" style="margin-top:14px">
      <button type="button" class="btn btn-maroon" id="jumpPdf">Open the guide</button>
     </div>
     <div class="gift" aria-label="Your founding reader gift">
-     <p class="gift-eyebrow">Your founding reader gift</p>
-     <p class="gift-title">1 month of Patron access, free</p>
+     <p class="gift-eyebrow">Unlocked for you</p>
+     <p class="gift-title">1 month of free Patron</p>
      <ul class="gift-list">
-      <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed technique practice PDFs</b></span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b> — may include an audio note or gift card</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed PDFs</b><small>Technique 1 &amp; 2 of the Vijñāna Bhairava Tantra</small></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b><small>May include an audio note or a gift card</small></span></li>
      </ul>
-     <p class="fine" style="margin:12px 0 0">Starts the day Khair Books opens. No payment details needed.</p>
     </div>
+    <ol class="steps" aria-label="What happens next">
+     <li class="done"><b>You’re pre-registered</b>Your email is saved with Khair Books.</li>
+     <li><b>The site launches</b>Khair Books opens its doors to readers.</li>
+     <li><b>Sign up with the same email</b>Your Patron month, PDFs and gift will be waiting. No payment details needed.</li>
+    </ol>
     <div class="sd-utility">
      <button type="button" class="sd-invite-row" id="share">
       <span class="sd-invite-left">
@@ -436,11 +482,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="modal" id="modal" hidden>
  <div class="box" role="dialog" aria-modal="true" aria-labelledby="doneH" tabindex="-1">
   <div class="ty">
-   <p class="ty-eyebrow">Founding reader</p>
+   <div class="m-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <p class="ty-eyebrow">Pre-registration confirmed</p>
    <h2 class="thanks" id="doneH">Welcome.</h2>
    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z"/></svg><i></i></div>
+   <p class="m-lead">You’ve unlocked <b>1 month of free Patron</b>, which includes:</p>
+   <ul class="gift-list">
+    <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed PDFs</b><small>Technique 1 &amp; 2 of the Vijñāna Bhairava Tantra</small></span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b><small>May include an audio note or a gift card</small></span></li>
+   </ul>
+   <p class="m-note">You’re pre-registered for <b>Khair Books</b>. When the site launches, sign up with the same email<span id="mEmailWrap" hidden> (<b id="mEmail"></b>)</span> and your Patron access will be waiting.</p>
    <blockquote class="kq"><p id="qText"></p><footer id="qSrc"></footer></blockquote>
-   <p class="ty-gift">Your 14-page guide is ready, and a free month of Patron is reserved for launch.</p>
   </div>
   <button type="button" class="btn gold" id="mClose">Start reading</button>
  </div>
@@ -896,10 +948,11 @@ async function renderPdfView(){
         '<div class="pdf-lock-ghost" id="ghostSlot"></div>'+
         '<div class="pdf-lock-card">'+
           '<div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
-          '<h3>'+(totalPages-limit)+' more pages locked</h3>'+
-          '<p>Unlock the full Sanskrit verse, practice map, 15-minute session, and 14-day tracker.</p>'+
+          '<p class="lock-eyebrow">Your free preview ends here</p>'+
+          '<h3>'+(totalPages-limit)+' more pages</h3>'+
+          '<p class="lock-copy">The full Sanskrit verse, practice map, 15-minute session and 14-day tracker.</p>'+
           '<button type="button" class="btn gold" id="unlockNowBtn">Unlock all '+totalPages+' pages</button>'+
-          '<p class="pdf-lock-note">Free. Includes PDF download.</p>'+
+          '<p class="pdf-lock-note">Free · just your email · no password</p>'+
         '</div>'+
       '</div>';
     stack.appendChild(lockSheet);
@@ -936,8 +989,44 @@ function initPdf(){
 }
 
 /* ---------- Signup Form ---------- */
-var re=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-$("email").addEventListener("input",function(){$("err").textContent="";$("vault").classList.toggle("ok",re.test(this.value.trim()))});
+var EMAIL_RE=/^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+var BLOCK_DOMAINS=["example.com","example.org","example.net","test.com","test.org","mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","yopmail.com","trashmail.com","sharklasers.com","getnada.com","throwawaymail.com","dispostable.com","maildrop.cc","fakeinbox.com"];
+var FAKE_LOCAL=/^(test|tests|testing|tester|asdf|asdfg|asdfgh|asdfghjkl|qwe|qwer|qwerty|abc|abcd|abcde|xyz|none|noemail|nomail|fake|fakemail|email|example|sample|demo|temp|na|no|123|1234|12345|123456|1234567|a|aa|x|xx)$/;
+var FAKE_DOMAIN=/^(asdf|asdfg|qwerty|abc|abcd|xyz|test|fake|example|aaa|aaaa|xxx|xxxx)$/;
+var TYPOS={"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gnail.com":"gmail.com","gmali.com":"gmail.com","gmaill.com":"gmail.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yahoo.co":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","hotnail.com":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com","icloud.con":"icloud.com","iclod.com":"icloud.com","protonmail.con":"protonmail.com"};
+/* returns {ok:true} | {msg:"..."} | {fix:"name@gmail.com"} */
+function checkEmail(v){
+  if(!v)return{msg:"Enter your email address."};
+  if(v.length>254||/\.\./.test(v)||!EMAIL_RE.test(v))return{msg:"That doesn’t look like a valid email address."};
+  var at=v.lastIndexOf("@"),l=v.slice(0,at),d=v.slice(at+1);
+  if(TYPOS[d])return{fix:l+"@"+TYPOS[d]};
+  if(BLOCK_DOMAINS.indexOf(d)>-1)return{msg:"Please use a real email you check, not a temporary one."};
+  var plain=l.replace(/[._+-]/g,"");
+  if(FAKE_LOCAL.test(plain)||/^(.)\1{3,}$/.test(plain)||FAKE_DOMAIN.test(d.split(".")[0]))return{msg:"Please enter your real email so your Patron access can be linked to you."};
+  return{ok:true};
+}
+var suggShown="";
+function showSugg(fix){$("suggBtn").textContent=fix;$("sugg").hidden=false}
+function clearSugg(){$("sugg").hidden=true}
+function setField(state,msg){
+  $("vault").classList.toggle("ok",state==="ok");$("vault").classList.toggle("bad",state==="bad");
+  $("email").setAttribute("aria-invalid",state==="bad"?"true":"false");
+  $("err").textContent=msg||"";
+}
+$("email").addEventListener("input",function(){
+  clearSugg();
+  var v=this.value.trim().toLowerCase(),r=checkEmail(v);
+  setField(r.ok?"ok":"", "");
+});
+$("email").addEventListener("blur",function(){
+  var v=this.value.trim().toLowerCase();if(!v)return;
+  var r=checkEmail(v);
+  if(r.fix){showSugg(r.fix);setField("",""); }
+  else if(!r.ok)setField("bad",r.msg);
+});
+$("suggBtn").addEventListener("click",function(){
+  $("email").value=this.textContent;clearSugg();setField("ok","");$("email").focus();
+});
 function post(body){
   if(!CONFIG.endpoint) return Promise.resolve("demo");
   return fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){return "sent"});
@@ -947,7 +1036,9 @@ function saveLocal(e){try{var a=JSON.parse(localStorage.getItem("khair-waitlist-
 $("form").addEventListener("submit",function(ev){
   ev.preventDefault();
   var v=$("email").value.trim().toLowerCase();
-  if(!re.test(v)){$("err").textContent="That email looks incomplete. Check it and try again.";$("email").focus();return}
+  var chk=checkEmail(v);
+  if(chk.fix&&suggShown!==v){suggShown=v;showSugg(chk.fix);setField("","");$("email").focus();return}
+  if(!chk.ok&&!chk.fix){setField("bad",chk.msg);$("email").focus();return}
   if($("website").value||Date.now()-t0<1500){done(v);return}
   var b=$("go");b.disabled=true;b.textContent="Unlocking…";
   post({action:"join",email:v,source:src,consent:"pre-registered for Khair Books account + VBT Dharana 1 PDF",page:location.pathname,ua:navigator.userAgent.slice(0,120)})
@@ -955,10 +1046,16 @@ $("form").addEventListener("submit",function(ev){
    .catch(function(){b.disabled=false;b.textContent="Unlock guide";$("err").textContent="Could not save just now. Check your connection and tap again."});
 });
 
+function setEmailUI(v){
+  var s=$("sdEmail");
+  if(v){s.textContent=v;s.hidden=false;$("mEmail").textContent=v;$("mEmailWrap").hidden=false}
+  else{s.hidden=true;$("mEmailWrap").hidden=true}
+}
 function done(v,demo){
   email=v;
   unlocked=true;
-  try{localStorage.setItem(CONFIG.storageKey,"1")}catch(e){}
+  try{localStorage.setItem(CONFIG.storageKey,"1");localStorage.setItem("khair-email",v)}catch(e){}
+  setEmailUI(v);
   var q;try{q=pickQuote()}catch(e){q=QUOTES[0]}$("qText").textContent="“"+q[0]+"”";$("qSrc").textContent=q[1];
   if(demo){var d=document.createElement("p");d.className="demo";d.textContent="Demo mode: no Google Sheet connected yet, so this email was only stored in this browser.";$("sd").appendChild(d)}
   try{show("sd")}catch(e){}
@@ -968,20 +1065,21 @@ function done(v,demo){
   if(navigator.vibrate){try{navigator.vibrate([14,40,20])}catch(e){}}
 }
 
-if(unlocked){show("sd")}
+if(unlocked){var se="";try{se=localStorage.getItem("khair-email")||""}catch(e){}setEmailUI(se);show("sd")}
 
 /* ---------- Register with a different email ---------- */
 $("switchEmail").addEventListener("click",function(){
   unlocked=false;
   email="";
-  try{localStorage.removeItem(CONFIG.storageKey)}catch(e){}
+  try{localStorage.removeItem(CONFIG.storageKey);localStorage.removeItem("khair-email")}catch(e){}
+  setEmailUI("");clearSugg();suggShown="";
   var demos=$("sd").querySelectorAll(".demo");
   for(var i=0;i<demos.length;i++)demos[i].remove();
   $("go").disabled=false;
   $("go").textContent="Unlock guide";
   $("email").value="";
   $("err").textContent="";
-  $("vault").classList.remove("ok");
+  setField("","");
   show("s1");
   syncReaderChrome(pdfDoc?pdfDoc.numPages:14);
   if(pdfDoc){renderPdfView()}
