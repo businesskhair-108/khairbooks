@@ -246,19 +246,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .steps li:last-child{padding-bottom:0}
 
 /* ---------- Welcome card (modal) ---------- */
-.m-check{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold-ink);background:rgba(184,134,11,.10);box-shadow:0 0 0 6px rgba(184,134,11,.08)}
-.m-check svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .3s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.box .thanks{font-size:clamp(38px,11vw,48px);margin:6px 0 10px}
-.m-lead{margin:0 0 12px;font-size:15px;line-height:1.45}
-.m-lead b{color:var(--gold-ink);font-weight:600}
-.box .gift-list{text-align:left}
-.m-note{margin:16px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.m-note b{color:var(--ink);font-weight:600}
-.box .kq{margin-top:16px;padding-top:14px;border-top:1px solid rgba(184,134,11,.25)}
-.box .kq p{font-size:16px}
-.box .kq footer{margin-top:8px;font-size:10px}
-@media (prefers-reduced-motion:reduce){.m-check svg{stroke-dashoffset:0}}
+
+/* ---------- Welcome pop-up: one compact velvet card, no scrolling ---------- */
+@keyframes draw{to{stroke-dashoffset:0}}
+.modal .box.velvet{padding:26px 22px 22px;border-radius:26px;color:#FAF6EE;border:1px solid rgba(215,165,44,.5);
+ background:radial-gradient(120% 62% at 50% 0%,#52182A 0%,rgba(82,24,42,0) 64%),linear-gradient(180deg,#2F1019 0%,#1B070C 100%);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ box-shadow:0 0 0 6px rgba(215,165,44,.08),0 40px 90px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.09);animation:mpop .5s cubic-bezier(.2,.9,.25,1.08) both}
+.modal .box.velvet::before{border-color:rgba(215,165,44,.24)}
+.velvet .ty{padding:0}
+.velvet .ty>*{animation:none}
+.m-badge{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E6C267}
+.m-badge i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#EBC766,#CF9F27);color:#1A1A1A}
+.m-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s ease forwards}
+.velvet .thanks{font-size:clamp(40px,12vw,50px);margin:10px 0 6px;color:#EBC766}
+.m-lead{margin:0 0 16px;text-wrap:balance;font:400 19px/1.3 Newsreader,Georgia,serif;color:rgba(250,246,238,.92)}
+.m-lead b{font-weight:500;color:#EBC766}
+.m-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+.m-rows li{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid rgba(215,165,44,.28);border-radius:14px;background:rgba(255,255,255,.045)}
+.m-ic{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(215,165,44,.55);background:rgba(215,165,44,.1);color:#EBC766;display:grid;place-items:center}
+.m-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.m-rows b{display:block;font-size:14px;font-weight:600;color:#FAF6EE;line-height:1.3}
+.m-rows small{display:block;margin-top:1px;font-size:12.5px;line-height:1.4;color:rgba(250,246,238,.66)}
+.m-note{margin:16px 0 0;font-size:13px;line-height:1.55;color:rgba(250,246,238,.74)}
+.m-note b{color:#FAF6EE;font-weight:600;overflow-wrap:anywhere}
+.velvet .btn{margin-top:18px}
+@media (max-height:640px){.modal .box.velvet{padding:18px 18px 16px}.velvet .thanks{font-size:34px;margin:6px 0 4px}.m-lead{margin-bottom:10px;font-size:17px}.m-rows li{padding:8px 11px}.m-note{margin-top:10px;font-size:12.5px}.velvet .btn{margin-top:12px;min-height:46px}}
+@media (prefers-reduced-motion:reduce){.m-badge svg{stroke-dashoffset:0}}
 
 .proof{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
 .quote{margin:20px 0 0;padding:14px 16px;border-left:2px solid var(--gold);color:var(--muted);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px}
@@ -480,19 +495,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 </div>
 
 <div class="modal" id="modal" hidden>
- <div class="box" role="dialog" aria-modal="true" aria-labelledby="doneH" tabindex="-1">
+ <div class="box velvet" role="dialog" aria-modal="true" aria-labelledby="doneH" tabindex="-1">
   <div class="ty">
-   <div class="m-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-   <p class="ty-eyebrow">Pre-registration confirmed</p>
+   <p class="m-badge"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pre-registered</p>
    <h2 class="thanks" id="doneH">Welcome.</h2>
-   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z"/></svg><i></i></div>
-   <p class="m-lead">You’ve unlocked <b>1 month of free Patron</b>, which includes:</p>
-   <ul class="gift-list">
-    <li><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span><b>2 detailed PDFs</b><small>Technique 1 &amp; 2 of the Vijñāna Bhairava Tantra</small></span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span><b>A special gift</b><small>May include an audio note or a gift card</small></span></li>
+   <p class="m-lead">You’ve unlocked <b>1 month of free Patron</b></p>
+   <ul class="m-rows">
+    <li><span class="m-ic"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span><b>2 detailed PDFs</b><small>Technique 1 &amp; 2 of the Vijñāna Bhairava Tantra</small></span></li>
+    <li><span class="m-ic"><svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>A special gift</b><small>May include an audio note or a gift card</small></span></li>
    </ul>
-   <p class="m-note">You’re pre-registered for <b>Khair Books</b>. When the site launches, sign up with the same email<span id="mEmailWrap" hidden> (<b id="mEmail"></b>)</span> and your Patron access will be waiting.</p>
-   <blockquote class="kq"><p id="qText"></p><footer id="qSrc"></footer></blockquote>
+   <p class="m-note">You’re pre-registered for <b>Khair Books</b>. When the site launches, sign up with <b id="mEmail">the same email</b> to get your Patron access.</p>
   </div>
   <button type="button" class="btn gold" id="mClose">Start reading</button>
  </div>
@@ -1048,15 +1060,14 @@ $("form").addEventListener("submit",function(ev){
 
 function setEmailUI(v){
   var s=$("sdEmail");
-  if(v){s.textContent=v;s.hidden=false;$("mEmail").textContent=v;$("mEmailWrap").hidden=false}
-  else{s.hidden=true;$("mEmailWrap").hidden=true}
+  if(v){s.textContent=v;s.hidden=false;$("mEmail").textContent=v}
+  else{s.hidden=true;$("mEmail").textContent="the same email"}
 }
 function done(v,demo){
   email=v;
   unlocked=true;
   try{localStorage.setItem(CONFIG.storageKey,"1");localStorage.setItem("khair-email",v)}catch(e){}
   setEmailUI(v);
-  var q;try{q=pickQuote()}catch(e){q=QUOTES[0]}$("qText").textContent="“"+q[0]+"”";$("qSrc").textContent=q[1];
   if(demo){var d=document.createElement("p");d.className="demo";d.textContent="Demo mode: no Google Sheet connected yet, so this email was only stored in this browser.";$("sd").appendChild(d)}
   try{show("sd")}catch(e){}
   syncReaderChrome(pdfDoc?pdfDoc.numPages:14);
